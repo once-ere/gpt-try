@@ -508,12 +508,12 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "python code/checks/model.py~python code/checks/lord.py~python code/checks/curvature.py~python code/checks/gravity.py~python code/checks/loops.py~python code/checks/extensions.py~python code/checks/witness.py~python code/checks/figures.py"
+        "text": "python code/checks/model.py~python code/checks/lord.py~python code/checks/curvature.py~python code/checks/gravity.py~python code/checks/loops.py~python code/checks/extensions.py~python code/checks/witness.py~python code/checks/matching.py~python code/checks/figures.py"
       },
       {
         "status": "assumed",
         "role": "meta",
-        "text": "M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices."
+        "text": "M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. D1 to D3 and P5 test the heavy scalar reduction, finite ensemble and radial variation. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices."
       },
       {
         "status": "assumed",
@@ -523,7 +523,7 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "cmake -S code/checks/c -B build/native -G \"Visual Studio 17 2022\" -A x64~cmake --build build/native --config Release~& build/native/Release/pair_checks.exe~cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml"
+        "text": "cmake -S code/checks/c -B code/build/native -G \"Visual Studio 17 2022\" -A x64~cmake --build code/build/native --config Release~& code/build/native/Release/pair_checks.exe~cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml"
       },
       {
         "status": "assumed",
@@ -533,7 +533,7 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "$ws = 'C:\\Program Files\\Wolfram Research\\WolframScript'~& \"$ws\\wolframscript.exe\" -file code/checks/independent.wls~$mp = 'C:\\Program Files\\Maple 2025\\bin.X86_64_WINDOWS'~& \"$mp\\cmaple.exe\" -q code/checks/pair.mpl"
+        "text": "$ws = 'C:\\Program Files\\Wolfram Research\\WolframScript'~& \"$ws\\wolframscript.exe\" -file code/checks/independent.wls~$mp = 'C:\\Program Files\\Maple 2025\\bin.X86_64_WINDOWS'~& \"$mp\\cmaple.exe\" -q code/checks/pair.mpl~& \"$mp\\cmaple.exe\" -q code/checks/matching.mpl"
       },
       {
         "status": "assumed",
@@ -564,6 +564,16 @@
         "status": "assumed",
         "role": "code",
         "text": "python code/build.py emit~python code/build.py verify~python code/build.py build"
+      },
+      {
+        "status": "assumed",
+        "role": "meta",
+        "text": "For an adversarial gate test with temporary copies, the page rendering check and the repository code layout check, install Poppler with pdfinfo and pdftoppm on the command path. Use a checkout with the cited check commits in its history."
+      },
+      {
+        "status": "assumed",
+        "role": "code",
+        "text": "python code/verify.py"
       },
       {
         "status": "assumed",
@@ -1007,6 +1017,35 @@
       {
         "status": "assumed",
         "role": "##",
+        "text": "When can a scalar produce this attraction?"
+      },
+      {
+        "status": "assumed",
+        "role": "assume",
+        "text": "Retain the lower component of a symmetric pair field. Call the scalar component $d$, the lower fermion pair $P$ and the imposed alignment $c_0$. Let $M_D>0$ be heavy compared with external frequencies and momenta. Neglect its derivatives and fluctuations of all other scalar components. The determinant interaction is zero along this rank-one line. This is a tree-level projection. For the rest spinors below also require $m_{\\rm ds}>0$ and $|\\mathbf p|\\ll m_{\\rm ds}$, independently of the heavy scalar assumption. The massless case needs a different projection."
+      },
+      {
+        "status": "computed",
+        "checks": {
+          "D1": "1339293",
+          "P5": "1339293"
+        },
+        "role": "text",
+        "text": "In the potential keep $M_D^2|d-c_0|^2+(y_{\\rm d}d^*P+y_{\\rm d}^*P^*d)/2$. Differentiating in $d^*$ gives $d=c_0-y_{\\rm d}P/(2M_D^2)$. Substitution gives the source $(y_{\\rm d}c_0^*P+\\mathrm{h.c.})/2$ and $-G_{\\rm c}|P|^2$ with $G_{\\rm c}=|y_{\\rm d}|^2/(4M_D^2)$. The pure number-conserving benchmark requires the source to be switched off. In the aligned model freezing the doublet at its selected value sets $c_0=w/\\sqrt2$. For $w>0$ and $y_{\\rm d}\\ne0$ the pair source persists. We separately assume $c_0=0$ for the benchmark, changing the background."
+      },
+      {
+        "status": "computed",
+        "checks": {
+          "D1": "1339293",
+          "P5": "1339293",
+          "M2": "033ae72"
+        },
+        "role": "text",
+        "text": "To normalize this projection use the rest columns $R_{\\rm s}=(1_2,1_2)^T/\\sqrt2$ in block notation. Then $R_{\\rm s}^T\\mathsf{Sing}R_{\\rm s}=-E$ with $E_{12}=1=-E_{21}$ and diagonal entries zero, since $\\mathsf{Sing}=-\\mathrm{diag}(E,E)$. Thus the two orders of the fields add to $2c_\\downarrow c_\\uparrow$. Keep only the spatially uniform part, using mutually conjugate, orthonormal spin orbitals of volume $\\mathcal V$. The average of their product is $\\delta_{jk}/\\mathcal V$. This gives $P_{\\rm uniform}=2\\mathcal B/\\mathcal V$. Volume integration of the normal-ordered interaction gives $G=4NG_{\\rm c}/\\mathcal V$. This conditional matching neglects finite momentum spin corrections and nonuniform pair channels."
+      },
+      {
+        "status": "assumed",
+        "role": "##",
         "text": "Finite spectrum before any mean field"
       },
       {
@@ -1050,6 +1089,31 @@
         },
         "role": "fig-levels",
         "text": "Lowest energies by particle number. Lines connect separate sectors to guide the eye. The even minimum occurs at four particles."
+      },
+      {
+        "status": "assumed",
+        "role": "##",
+        "text": "An exact density functional in the finite example"
+      },
+      {
+        "status": "computed",
+        "checks": {
+          "D2": "1339293",
+          "P5": "1339293",
+          "M5": "033ae72"
+        },
+        "role": "text",
+        "text": "Allow a statistical mixture with mean total count $\\nu$. Minimizing its energy is a convex-envelope problem. Indeed the mean count and energy are weighted averages of simultaneous eigenvalues of $\\widehat N_f$ and $\\mathcal K$. The lower boundary of their convex hull consists of the straight segments between $(0,0),(2,-3),(4,-4),(6,-3),(8,0)$ in units of $E_0$. For $2j\\leq\\nu\\leq2j+2$ the minimum divided by $E_0$ is \\[j(j-4)+(j-3/2)(\\nu-2j).\\] Each line lies below every sector energy, as direct enumeration verifies. A mixture of its two endpoints attains it."
+      },
+      {
+        "status": "computed",
+        "checks": {
+          "D2": "1339293",
+          "P5": "1339293",
+          "X3": "d4ddeaa"
+        },
+        "role": "text",
+        "text": "At count four the slopes change from $-1/2$ to $+1/2$. At count three an equal mixture of the two- and four-particle minima has energy $-7E_0/2$, whereas a pure three-particle sector reaches only $-3E_0/2$. Thus specifying a mean count alone loses the odd-sector constraint. A density functional for a parity gap needs an additional restriction. This exact ensemble calculation is independent of the following stationary approximation."
       },
       {
         "status": "assumed",
@@ -2244,6 +2308,35 @@
       {
         "status": "assumed",
         "role": "##",
+        "text": "When can a scalar produce this attraction?"
+      },
+      {
+        "status": "assumed",
+        "role": "assume",
+        "text": "Retain the lower component of a symmetric pair field. Call the scalar component $d$, the lower fermion pair $P$ and the imposed alignment $c_0$. Let $M_D>0$ be heavy compared with external frequencies and momenta. Neglect its derivatives and fluctuations of all other scalar components. The determinant interaction is zero along this rank-one line. This is a tree-level projection. For the rest spinors below also require $m_{\\rm ds}>0$ and $|\\mathbf p|\\ll m_{\\rm ds}$, independently of the heavy scalar assumption. The massless case needs a different projection."
+      },
+      {
+        "status": "computed",
+        "checks": {
+          "D1": "1339293",
+          "P5": "1339293"
+        },
+        "role": "text",
+        "text": "In the potential keep $M_D^2|d-c_0|^2+(y_{\\rm d}d^*P+y_{\\rm d}^*P^*d)/2$. Differentiating in $d^*$ gives $d=c_0-y_{\\rm d}P/(2M_D^2)$. Substitution gives the source $(y_{\\rm d}c_0^*P+\\mathrm{h.c.})/2$ and $-G_{\\rm c}|P|^2$ with $G_{\\rm c}=|y_{\\rm d}|^2/(4M_D^2)$. The pure number-conserving benchmark requires the source to be switched off. In the aligned model freezing the doublet at its selected value sets $c_0=w/\\sqrt2$. For $w>0$ and $y_{\\rm d}\\ne0$ the pair source persists. We separately assume $c_0=0$ for the benchmark, changing the background."
+      },
+      {
+        "status": "computed",
+        "checks": {
+          "D1": "1339293",
+          "P5": "1339293",
+          "M2": "033ae72"
+        },
+        "role": "text",
+        "text": "To normalize this projection use the rest columns $R_{\\rm s}=(1_2,1_2)^T/\\sqrt2$ in block notation. Then $R_{\\rm s}^T\\mathsf{Sing}R_{\\rm s}=-E$ with $E_{12}=1=-E_{21}$ and diagonal entries zero, since $\\mathsf{Sing}=-\\mathrm{diag}(E,E)$. Thus the two orders of the fields add to $2c_\\downarrow c_\\uparrow$. Keep only the spatially uniform part, using mutually conjugate, orthonormal spin orbitals of volume $\\mathcal V$. The average of their product is $\\delta_{jk}/\\mathcal V$. This gives $P_{\\rm uniform}=2\\mathcal B/\\mathcal V$. Volume integration of the normal-ordered interaction gives $G=4NG_{\\rm c}/\\mathcal V$. This conditional matching neglects finite momentum spin corrections and nonuniform pair channels."
+      },
+      {
+        "status": "assumed",
+        "role": "##",
         "text": "Finite spectrum before any mean field"
       },
       {
@@ -2287,6 +2380,31 @@
         },
         "role": "fig-levels",
         "text": "Lowest energies by particle number. Lines connect separate sectors to guide the eye. The even minimum occurs at four particles."
+      },
+      {
+        "status": "assumed",
+        "role": "##",
+        "text": "An exact density functional in the finite example"
+      },
+      {
+        "status": "computed",
+        "checks": {
+          "D2": "1339293",
+          "P5": "1339293",
+          "M5": "033ae72"
+        },
+        "role": "text",
+        "text": "Allow a statistical mixture with mean total count $\\nu$. Minimizing its energy is a convex-envelope problem. Indeed the mean count and energy are weighted averages of simultaneous eigenvalues of $\\widehat N_f$ and $\\mathcal K$. The lower boundary of their convex hull consists of the straight segments between $(0,0),(2,-3),(4,-4),(6,-3),(8,0)$ in units of $E_0$. For $2j\\leq\\nu\\leq2j+2$ the minimum divided by $E_0$ is \\[j(j-4)+(j-3/2)(\\nu-2j).\\] Each line lies below every sector energy, as direct enumeration verifies. A mixture of its two endpoints attains it."
+      },
+      {
+        "status": "computed",
+        "checks": {
+          "D2": "1339293",
+          "P5": "1339293",
+          "X3": "d4ddeaa"
+        },
+        "role": "text",
+        "text": "At count four the slopes change from $-1/2$ to $+1/2$. At count three an equal mixture of the two- and four-particle minima has energy $-7E_0/2$, whereas a pure three-particle sector reaches only $-3E_0/2$. Thus specifying a mean count alone loses the odd-sector constraint. A density functional for a parity gap needs an additional restriction. This exact ensemble calculation is independent of the following stationary approximation."
       },
       {
         "status": "assumed",
@@ -2456,10 +2574,11 @@
           "M3": "033ae72",
           "X2": "d4ddeaa",
           "M4": "033ae72",
-          "M5": "033ae72"
+          "M5": "033ae72",
+          "D1": "1339293"
         },
         "role": "text",
-        "text": "The scalar alignment gives a concrete tree-level dark charge assignment. In the separate finite model the gap depends on the particle-number sector. Neither calculation extracts a scalar mass scale from the metric. What would decide whether the two descriptions meet is a matching calculation relating the effective attraction to independently fixed masses and couplings, followed by an analysis of the spatial and gauge fluctuations. These steps remain open."
+        "text": "The scalar alignment gives a concrete tree-level dark charge assignment. In the separate finite model the gap depends on the particle-number sector. Neither calculation extracts a scalar mass scale from the metric. Extending the heavy-scalar projection to the aligned state requires retaining its pair source and analyzing spatial and gauge fluctuations. These steps remain open."
       },
       {
         "status": "assumed",
@@ -2569,7 +2688,7 @@
       {
         "status": "assumed",
         "role": "def",
-        "text": "In the reduced model $N,N_f,\\mathcal B,c_{js},\\mathcal K$ denote orbital count, particle number, collective pair annihilation, one-mode annihilation and grand Hamiltonian. $b,k$ count blocked orbitals and pairs. $\\xi,G,E_0$ are one-particle energy, attraction and energy unit. $\\mathcal E,d$ are exact energies and multiplicities. $\\Delta,x,\\kappa,n,u,\\phi,\\Phi$ denote pair field, its magnitude, anomalous density, occupation, mixing angle, phase and trial state in ket notation. $h,E_x$ are the auxiliary matrix and positive eigenvalue. $K_0,J,\\mathcal S,k_{ij},\\mathrm{Tr}$ denote the free inverse kernel, two-point source, propagator, integrated off-diagonal entries and frequency trace. $\\tau,\\epsilon,\\omega$ are imaginary time, slice width and frequency."
+        "text": "In the reduced model $N,N_f,\\mathcal B,c_{js},\\mathcal K$ denote orbital count, particle number, collective pair annihilation, one-mode annihilation and grand Hamiltonian. $b,k$ count blocked orbitals and pairs. $\\xi,G,E_0$ are one-particle energy, attraction and energy unit. $\\mathcal E,d$ are exact energies and multiplicities. $\\Delta,x,\\kappa,n,u,\\phi,\\Phi$ denote pair field, its magnitude, anomalous density, occupation, mixing angle, phase and trial state in ket notation. $h,E_x$ are the auxiliary matrix and positive eigenvalue. $K_0,J,\\mathcal S,k_{ij},\\mathrm{Tr}$ denote the free inverse kernel, two-point source, propagator, integrated off-diagonal entries and frequency trace. $\\tau,\\epsilon,\\omega$ are imaginary time, slice width and frequency. In the scalar reduction $d,c_0,R_{\\rm s},\\mathcal V$ denote the retained component, alignment, rest projection and volume. In the ensemble $\\nu,j$ denote mean count and segment index."
       },
       {
         "status": "assumed",
@@ -2629,7 +2748,7 @@
       {
         "status": "assumed",
         "role": "meta",
-        "text": "The M31 context fixes signature, chiral order, the map of quaternion units, spinor charge basis and the distinction between operators and numerical columns. The scanned paper by E. A. Lord, Proc. Cambridge Philos. Soc. 69, 423--442 (1971), uses a different spin label, an opposite chirality convention, derivative-last affine indices and a minus spin connection. The task statement supplies the proposed symmetry, potential and restrictions. The project rules supply the execution and evidence requirements. The unrelated dimension-specific notebooks and papers are outside this input set."
+        "text": "The M31 context fixes signature, chiral order, the map of quaternion units, spinor charge basis and the distinction between operators and numerical columns. The scanned paper by E. A. Lord, Proc. Cambridge Philos. Soc. 69, 423--442 (1971), uses a different spin label, an opposite chirality convention, derivative-last affine indices and a minus spin connection. The task statement supplies the proposed symmetry, potential and restrictions. The project rules supply the execution and evidence requirements. The project root contains code for reproducible calculations, documents for reader outputs, figures for plots and results for test records. Local notebooks are private inputs excluded from version control. The unrelated dimension-specific notebooks and papers are outside this input set."
       },
       {
         "status": "assumed",
@@ -2837,7 +2956,7 @@
       {
         "status": "assumed",
         "role": "def",
-        "text": "In the reduced model $N,N_f,\\mathcal B,c_{js},\\mathcal K$ denote orbital count, particle number, collective pair annihilation, one-mode annihilation and grand Hamiltonian. $b,k$ count blocked orbitals and pairs. $\\xi,G,E_0$ are one-particle energy, attraction and energy unit. $\\mathcal E,d$ are exact energies and multiplicities. $\\Delta,x,\\kappa,n,u,\\phi,\\Phi$ denote pair field, its magnitude, anomalous density, occupation, mixing angle, phase and trial state in ket notation. $h,E_x$ are the auxiliary matrix and positive eigenvalue. $K_0,J,\\mathcal S,k_{ij},\\mathrm{Tr}$ denote the free inverse kernel, two-point source, propagator, integrated off-diagonal entries and frequency trace. $\\tau,\\epsilon,\\omega$ are imaginary time, slice width and frequency."
+        "text": "In the reduced model $N,N_f,\\mathcal B,c_{js},\\mathcal K$ denote orbital count, particle number, collective pair annihilation, one-mode annihilation and grand Hamiltonian. $b,k$ count blocked orbitals and pairs. $\\xi,G,E_0$ are one-particle energy, attraction and energy unit. $\\mathcal E,d$ are exact energies and multiplicities. $\\Delta,x,\\kappa,n,u,\\phi,\\Phi$ denote pair field, its magnitude, anomalous density, occupation, mixing angle, phase and trial state in ket notation. $h,E_x$ are the auxiliary matrix and positive eigenvalue. $K_0,J,\\mathcal S,k_{ij},\\mathrm{Tr}$ denote the free inverse kernel, two-point source, propagator, integrated off-diagonal entries and frequency trace. $\\tau,\\epsilon,\\omega$ are imaginary time, slice width and frequency. In the scalar reduction $d,c_0,R_{\\rm s},\\mathcal V$ denote the retained component, alignment, rest projection and volume. In the ensemble $\\nu,j$ denote mean count and segment index."
       },
       {
         "status": "assumed",
@@ -2877,12 +2996,12 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "python code/checks/model.py~python code/checks/lord.py~python code/checks/curvature.py~python code/checks/gravity.py~python code/checks/loops.py~python code/checks/extensions.py~python code/checks/witness.py~python code/checks/figures.py"
+        "text": "python code/checks/model.py~python code/checks/lord.py~python code/checks/curvature.py~python code/checks/gravity.py~python code/checks/loops.py~python code/checks/extensions.py~python code/checks/witness.py~python code/checks/matching.py~python code/checks/figures.py"
       },
       {
         "status": "assumed",
         "role": "meta",
-        "text": "M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices."
+        "text": "M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. D1 to D3 and P5 test the heavy scalar reduction, finite ensemble and radial variation. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices."
       },
       {
         "status": "assumed",
@@ -2892,7 +3011,7 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "cmake -S code/checks/c -B build/native -G \"Visual Studio 17 2022\" -A x64~cmake --build build/native --config Release~& build/native/Release/pair_checks.exe~cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml"
+        "text": "cmake -S code/checks/c -B code/build/native -G \"Visual Studio 17 2022\" -A x64~cmake --build code/build/native --config Release~& code/build/native/Release/pair_checks.exe~cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml"
       },
       {
         "status": "assumed",
@@ -2902,7 +3021,7 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "$ws = 'C:\\Program Files\\Wolfram Research\\WolframScript'~& \"$ws\\wolframscript.exe\" -file code/checks/independent.wls~$mp = 'C:\\Program Files\\Maple 2025\\bin.X86_64_WINDOWS'~& \"$mp\\cmaple.exe\" -q code/checks/pair.mpl"
+        "text": "$ws = 'C:\\Program Files\\Wolfram Research\\WolframScript'~& \"$ws\\wolframscript.exe\" -file code/checks/independent.wls~$mp = 'C:\\Program Files\\Maple 2025\\bin.X86_64_WINDOWS'~& \"$mp\\cmaple.exe\" -q code/checks/pair.mpl~& \"$mp\\cmaple.exe\" -q code/checks/matching.mpl"
       },
       {
         "status": "assumed",
@@ -2933,6 +3052,16 @@
         "status": "assumed",
         "role": "code",
         "text": "python code/build.py emit~python code/build.py verify~python code/build.py build"
+      },
+      {
+        "status": "assumed",
+        "role": "meta",
+        "text": "For an adversarial gate test with temporary copies, the page rendering check and the repository code layout check, install Poppler with pdfinfo and pdftoppm on the command path. Use a checkout with the cited check commits in its history."
+      },
+      {
+        "status": "assumed",
+        "role": "code",
+        "text": "python code/verify.py"
       },
       {
         "status": "assumed",
@@ -3080,7 +3209,7 @@
       {
         "status": "assumed",
         "role": "meta",
-        "text": "The M31 context fixes signature, chiral order, the map of quaternion units, spinor charge basis and the distinction between operators and numerical columns. The scanned paper by E. A. Lord, Proc. Cambridge Philos. Soc. 69, 423--442 (1971), uses a different spin label, an opposite chirality convention, derivative-last affine indices and a minus spin connection. The task statement supplies the proposed symmetry, potential and restrictions. The project rules supply the execution and evidence requirements. The unrelated dimension-specific notebooks and papers are outside this input set."
+        "text": "The M31 context fixes signature, chiral order, the map of quaternion units, spinor charge basis and the distinction between operators and numerical columns. The scanned paper by E. A. Lord, Proc. Cambridge Philos. Soc. 69, 423--442 (1971), uses a different spin label, an opposite chirality convention, derivative-last affine indices and a minus spin connection. The task statement supplies the proposed symmetry, potential and restrictions. The project rules supply the execution and evidence requirements. The project root contains code for reproducible calculations, documents for reader outputs, figures for plots and results for test records. Local notebooks are private inputs excluded from version control. The unrelated dimension-specific notebooks and papers are outside this input set."
       },
       {
         "status": "assumed",
@@ -3647,7 +3776,7 @@
       {
         "status": "assumed",
         "role": "meta",
-        "text": "The M31 context fixes signature, chiral order, the map of quaternion units, spinor charge basis and the distinction between operators and numerical columns. The scanned paper by E. A. Lord, Proc. Cambridge Philos. Soc. 69, 423--442 (1971), uses a different spin label, an opposite chirality convention, derivative-last affine indices and a minus spin connection. The task statement supplies the proposed symmetry, potential and restrictions. The project rules supply the execution and evidence requirements. The unrelated dimension-specific notebooks and papers are outside this input set."
+        "text": "The M31 context fixes signature, chiral order, the map of quaternion units, spinor charge basis and the distinction between operators and numerical columns. The scanned paper by E. A. Lord, Proc. Cambridge Philos. Soc. 69, 423--442 (1971), uses a different spin label, an opposite chirality convention, derivative-last affine indices and a minus spin connection. The task statement supplies the proposed symmetry, potential and restrictions. The project rules supply the execution and evidence requirements. The project root contains code for reproducible calculations, documents for reader outputs, figures for plots and results for test records. Local notebooks are private inputs excluded from version control. The unrelated dimension-specific notebooks and papers are outside this input set."
       },
       {
         "status": "assumed",
@@ -4170,12 +4299,12 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "python code/checks/model.py~python code/checks/lord.py~python code/checks/curvature.py~python code/checks/gravity.py~python code/checks/loops.py~python code/checks/extensions.py~python code/checks/witness.py~python code/checks/figures.py"
+        "text": "python code/checks/model.py~python code/checks/lord.py~python code/checks/curvature.py~python code/checks/gravity.py~python code/checks/loops.py~python code/checks/extensions.py~python code/checks/witness.py~python code/checks/matching.py~python code/checks/figures.py"
       },
       {
         "status": "assumed",
         "role": "meta",
-        "text": "M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices."
+        "text": "M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. D1 to D3 and P5 test the heavy scalar reduction, finite ensemble and radial variation. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices."
       },
       {
         "status": "assumed",
@@ -4185,7 +4314,7 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "cmake -S code/checks/c -B build/native -G \"Visual Studio 17 2022\" -A x64~cmake --build build/native --config Release~& build/native/Release/pair_checks.exe~cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml"
+        "text": "cmake -S code/checks/c -B code/build/native -G \"Visual Studio 17 2022\" -A x64~cmake --build code/build/native --config Release~& code/build/native/Release/pair_checks.exe~cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml"
       },
       {
         "status": "assumed",
@@ -4195,7 +4324,7 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "$ws = 'C:\\Program Files\\Wolfram Research\\WolframScript'~& \"$ws\\wolframscript.exe\" -file code/checks/independent.wls~$mp = 'C:\\Program Files\\Maple 2025\\bin.X86_64_WINDOWS'~& \"$mp\\cmaple.exe\" -q code/checks/pair.mpl"
+        "text": "$ws = 'C:\\Program Files\\Wolfram Research\\WolframScript'~& \"$ws\\wolframscript.exe\" -file code/checks/independent.wls~$mp = 'C:\\Program Files\\Maple 2025\\bin.X86_64_WINDOWS'~& \"$mp\\cmaple.exe\" -q code/checks/pair.mpl~& \"$mp\\cmaple.exe\" -q code/checks/matching.mpl"
       },
       {
         "status": "assumed",
@@ -4226,6 +4355,16 @@
         "status": "assumed",
         "role": "code",
         "text": "python code/build.py emit~python code/build.py verify~python code/build.py build"
+      },
+      {
+        "status": "assumed",
+        "role": "meta",
+        "text": "For an adversarial gate test with temporary copies, the page rendering check and the repository code layout check, install Poppler with pdfinfo and pdftoppm on the command path. Use a checkout with the cited check commits in its history."
+      },
+      {
+        "status": "assumed",
+        "role": "code",
+        "text": "python code/verify.py"
       },
       {
         "status": "assumed",
@@ -4330,7 +4469,7 @@
       {
         "status": "assumed",
         "role": "meta",
-        "text": "The registered calculation identifiers are C2, C5, F, G1, G2, G3, G4, G5, L1, L10, L12, L13, L14, L19, L2, L22, L3, L30, L31, L33, L34, L35, L36, L37, L38, L4, L43, L44, L47, L48, L5, L8, L9, M1, M2, M3, M4, M5, O1, O2, O3, P4, R5, W1, W10, W11, W12, W14, W16, W18, W2, W21, W3, W4, W5, W6, W7, W8, W9, X1, X2, X3, X4, Y3."
+        "text": "The registered calculation identifiers are C2, C5, D1, D2, F, G1, G2, G3, G4, G5, L1, L10, L12, L13, L14, L19, L2, L22, L3, L30, L31, L33, L34, L35, L36, L37, L38, L4, L43, L44, L47, L48, L5, L8, L9, M1, M2, M3, M4, M5, O1, O2, O3, P4, P5, R5, W1, W10, W11, W12, W14, W16, W18, W2, W21, W3, W4, W5, W6, W7, W8, W9, X1, X2, X3, X4, Y3."
       },
       {
         "status": "assumed",
@@ -4365,12 +4504,12 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "python code/checks/model.py~python code/checks/lord.py~python code/checks/curvature.py~python code/checks/gravity.py~python code/checks/loops.py~python code/checks/extensions.py~python code/checks/witness.py~python code/checks/figures.py"
+        "text": "python code/checks/model.py~python code/checks/lord.py~python code/checks/curvature.py~python code/checks/gravity.py~python code/checks/loops.py~python code/checks/extensions.py~python code/checks/witness.py~python code/checks/matching.py~python code/checks/figures.py"
       },
       {
         "status": "assumed",
         "role": "meta",
-        "text": "M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices."
+        "text": "M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. D1 to D3 and P5 test the heavy scalar reduction, finite ensemble and radial variation. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices."
       },
       {
         "status": "assumed",
@@ -4380,7 +4519,7 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "cmake -S code/checks/c -B build/native -G \"Visual Studio 17 2022\" -A x64~cmake --build build/native --config Release~& build/native/Release/pair_checks.exe~cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml"
+        "text": "cmake -S code/checks/c -B code/build/native -G \"Visual Studio 17 2022\" -A x64~cmake --build code/build/native --config Release~& code/build/native/Release/pair_checks.exe~cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml"
       },
       {
         "status": "assumed",
@@ -4390,7 +4529,7 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "$ws = 'C:\\Program Files\\Wolfram Research\\WolframScript'~& \"$ws\\wolframscript.exe\" -file code/checks/independent.wls~$mp = 'C:\\Program Files\\Maple 2025\\bin.X86_64_WINDOWS'~& \"$mp\\cmaple.exe\" -q code/checks/pair.mpl"
+        "text": "$ws = 'C:\\Program Files\\Wolfram Research\\WolframScript'~& \"$ws\\wolframscript.exe\" -file code/checks/independent.wls~$mp = 'C:\\Program Files\\Maple 2025\\bin.X86_64_WINDOWS'~& \"$mp\\cmaple.exe\" -q code/checks/pair.mpl~& \"$mp\\cmaple.exe\" -q code/checks/matching.mpl"
       },
       {
         "status": "assumed",
@@ -4421,6 +4560,16 @@
         "status": "assumed",
         "role": "code",
         "text": "python code/build.py emit~python code/build.py verify~python code/build.py build"
+      },
+      {
+        "status": "assumed",
+        "role": "meta",
+        "text": "For an adversarial gate test with temporary copies, the page rendering check and the repository code layout check, install Poppler with pdfinfo and pdftoppm on the command path. Use a checkout with the cited check commits in its history."
+      },
+      {
+        "status": "assumed",
+        "role": "code",
+        "text": "python code/verify.py"
       },
       {
         "status": "assumed",
@@ -4470,12 +4619,12 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "python code/checks/model.py~python code/checks/lord.py~python code/checks/curvature.py~python code/checks/gravity.py~python code/checks/loops.py~python code/checks/extensions.py~python code/checks/witness.py~python code/checks/figures.py"
+        "text": "python code/checks/model.py~python code/checks/lord.py~python code/checks/curvature.py~python code/checks/gravity.py~python code/checks/loops.py~python code/checks/extensions.py~python code/checks/witness.py~python code/checks/matching.py~python code/checks/figures.py"
       },
       {
         "status": "assumed",
         "role": "meta",
-        "text": "M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices."
+        "text": "M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. D1 to D3 and P5 test the heavy scalar reduction, finite ensemble and radial variation. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices."
       },
       {
         "status": "assumed",
@@ -4485,7 +4634,7 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "cmake -S code/checks/c -B build/native -G \"Visual Studio 17 2022\" -A x64~cmake --build build/native --config Release~& build/native/Release/pair_checks.exe~cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml"
+        "text": "cmake -S code/checks/c -B code/build/native -G \"Visual Studio 17 2022\" -A x64~cmake --build code/build/native --config Release~& code/build/native/Release/pair_checks.exe~cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml"
       },
       {
         "status": "assumed",
@@ -4495,7 +4644,7 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "$ws = 'C:\\Program Files\\Wolfram Research\\WolframScript'~& \"$ws\\wolframscript.exe\" -file code/checks/independent.wls~$mp = 'C:\\Program Files\\Maple 2025\\bin.X86_64_WINDOWS'~& \"$mp\\cmaple.exe\" -q code/checks/pair.mpl"
+        "text": "$ws = 'C:\\Program Files\\Wolfram Research\\WolframScript'~& \"$ws\\wolframscript.exe\" -file code/checks/independent.wls~$mp = 'C:\\Program Files\\Maple 2025\\bin.X86_64_WINDOWS'~& \"$mp\\cmaple.exe\" -q code/checks/pair.mpl~& \"$mp\\cmaple.exe\" -q code/checks/matching.mpl"
       },
       {
         "status": "assumed",
@@ -4526,6 +4675,16 @@
         "status": "assumed",
         "role": "code",
         "text": "python code/build.py emit~python code/build.py verify~python code/build.py build"
+      },
+      {
+        "status": "assumed",
+        "role": "meta",
+        "text": "For an adversarial gate test with temporary copies, the page rendering check and the repository code layout check, install Poppler with pdfinfo and pdftoppm on the command path. Use a checkout with the cited check commits in its history."
+      },
+      {
+        "status": "assumed",
+        "role": "code",
+        "text": "python code/verify.py"
       },
       {
         "status": "assumed",
@@ -4575,12 +4734,12 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "python code/checks/model.py~python code/checks/lord.py~python code/checks/curvature.py~python code/checks/gravity.py~python code/checks/loops.py~python code/checks/extensions.py~python code/checks/witness.py~python code/checks/figures.py"
+        "text": "python code/checks/model.py~python code/checks/lord.py~python code/checks/curvature.py~python code/checks/gravity.py~python code/checks/loops.py~python code/checks/extensions.py~python code/checks/witness.py~python code/checks/matching.py~python code/checks/figures.py"
       },
       {
         "status": "assumed",
         "role": "meta",
-        "text": "M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices."
+        "text": "M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. D1 to D3 and P5 test the heavy scalar reduction, finite ensemble and radial variation. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices."
       },
       {
         "status": "assumed",
@@ -4590,7 +4749,7 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "cmake -S code/checks/c -B build/native -G \"Visual Studio 17 2022\" -A x64~cmake --build build/native --config Release~& build/native/Release/pair_checks.exe~cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml"
+        "text": "cmake -S code/checks/c -B code/build/native -G \"Visual Studio 17 2022\" -A x64~cmake --build code/build/native --config Release~& code/build/native/Release/pair_checks.exe~cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml"
       },
       {
         "status": "assumed",
@@ -4600,7 +4759,7 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "$ws = 'C:\\Program Files\\Wolfram Research\\WolframScript'~& \"$ws\\wolframscript.exe\" -file code/checks/independent.wls~$mp = 'C:\\Program Files\\Maple 2025\\bin.X86_64_WINDOWS'~& \"$mp\\cmaple.exe\" -q code/checks/pair.mpl"
+        "text": "$ws = 'C:\\Program Files\\Wolfram Research\\WolframScript'~& \"$ws\\wolframscript.exe\" -file code/checks/independent.wls~$mp = 'C:\\Program Files\\Maple 2025\\bin.X86_64_WINDOWS'~& \"$mp\\cmaple.exe\" -q code/checks/pair.mpl~& \"$mp\\cmaple.exe\" -q code/checks/matching.mpl"
       },
       {
         "status": "assumed",
@@ -4635,6 +4794,16 @@
       {
         "status": "assumed",
         "role": "meta",
+        "text": "For an adversarial gate test with temporary copies, the page rendering check and the repository code layout check, install Poppler with pdfinfo and pdftoppm on the command path. Use a checkout with the cited check commits in its history."
+      },
+      {
+        "status": "assumed",
+        "role": "code",
+        "text": "python code/verify.py"
+      },
+      {
+        "status": "assumed",
+        "role": "meta",
         "text": "The verification covers the printed records and their check references. The compiler does not try to prove natural-language statements. Program output and tested parameter choices delimit the conclusions. The author's affiliation is a placeholder. Submission is reserved to the author."
       }
     ]
@@ -4645,7 +4814,7 @@
       {
         "status": "assumed",
         "role": "meta",
-        "text": "The registered calculation identifiers are C5, F, M4, M5, P4, R5, W18, X3, Y3."
+        "text": "The registered calculation identifiers are C5, D1, D2, F, M2, M4, M5, P4, P5, R5, W18, X3, Y3."
       },
       {
         "status": "assumed",
@@ -4680,12 +4849,12 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "python code/checks/model.py~python code/checks/lord.py~python code/checks/curvature.py~python code/checks/gravity.py~python code/checks/loops.py~python code/checks/extensions.py~python code/checks/witness.py~python code/checks/figures.py"
+        "text": "python code/checks/model.py~python code/checks/lord.py~python code/checks/curvature.py~python code/checks/gravity.py~python code/checks/loops.py~python code/checks/extensions.py~python code/checks/witness.py~python code/checks/matching.py~python code/checks/figures.py"
       },
       {
         "status": "assumed",
         "role": "meta",
-        "text": "M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices."
+        "text": "M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. D1 to D3 and P5 test the heavy scalar reduction, finite ensemble and radial variation. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices."
       },
       {
         "status": "assumed",
@@ -4695,7 +4864,7 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "cmake -S code/checks/c -B build/native -G \"Visual Studio 17 2022\" -A x64~cmake --build build/native --config Release~& build/native/Release/pair_checks.exe~cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml"
+        "text": "cmake -S code/checks/c -B code/build/native -G \"Visual Studio 17 2022\" -A x64~cmake --build code/build/native --config Release~& code/build/native/Release/pair_checks.exe~cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml"
       },
       {
         "status": "assumed",
@@ -4705,7 +4874,7 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "$ws = 'C:\\Program Files\\Wolfram Research\\WolframScript'~& \"$ws\\wolframscript.exe\" -file code/checks/independent.wls~$mp = 'C:\\Program Files\\Maple 2025\\bin.X86_64_WINDOWS'~& \"$mp\\cmaple.exe\" -q code/checks/pair.mpl"
+        "text": "$ws = 'C:\\Program Files\\Wolfram Research\\WolframScript'~& \"$ws\\wolframscript.exe\" -file code/checks/independent.wls~$mp = 'C:\\Program Files\\Maple 2025\\bin.X86_64_WINDOWS'~& \"$mp\\cmaple.exe\" -q code/checks/pair.mpl~& \"$mp\\cmaple.exe\" -q code/checks/matching.mpl"
       },
       {
         "status": "assumed",
@@ -4736,6 +4905,16 @@
         "status": "assumed",
         "role": "code",
         "text": "python code/build.py emit~python code/build.py verify~python code/build.py build"
+      },
+      {
+        "status": "assumed",
+        "role": "meta",
+        "text": "For an adversarial gate test with temporary copies, the page rendering check and the repository code layout check, install Poppler with pdfinfo and pdftoppm on the command path. Use a checkout with the cited check commits in its history."
+      },
+      {
+        "status": "assumed",
+        "role": "code",
+        "text": "python code/verify.py"
       },
       {
         "status": "assumed",
@@ -4785,12 +4964,12 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "python code/checks/model.py~python code/checks/lord.py~python code/checks/curvature.py~python code/checks/gravity.py~python code/checks/loops.py~python code/checks/extensions.py~python code/checks/witness.py~python code/checks/figures.py"
+        "text": "python code/checks/model.py~python code/checks/lord.py~python code/checks/curvature.py~python code/checks/gravity.py~python code/checks/loops.py~python code/checks/extensions.py~python code/checks/witness.py~python code/checks/matching.py~python code/checks/figures.py"
       },
       {
         "status": "assumed",
         "role": "meta",
-        "text": "M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices."
+        "text": "M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. D1 to D3 and P5 test the heavy scalar reduction, finite ensemble and radial variation. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices."
       },
       {
         "status": "assumed",
@@ -4800,7 +4979,7 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "cmake -S code/checks/c -B build/native -G \"Visual Studio 17 2022\" -A x64~cmake --build build/native --config Release~& build/native/Release/pair_checks.exe~cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml"
+        "text": "cmake -S code/checks/c -B code/build/native -G \"Visual Studio 17 2022\" -A x64~cmake --build code/build/native --config Release~& code/build/native/Release/pair_checks.exe~cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml"
       },
       {
         "status": "assumed",
@@ -4810,7 +4989,7 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "$ws = 'C:\\Program Files\\Wolfram Research\\WolframScript'~& \"$ws\\wolframscript.exe\" -file code/checks/independent.wls~$mp = 'C:\\Program Files\\Maple 2025\\bin.X86_64_WINDOWS'~& \"$mp\\cmaple.exe\" -q code/checks/pair.mpl"
+        "text": "$ws = 'C:\\Program Files\\Wolfram Research\\WolframScript'~& \"$ws\\wolframscript.exe\" -file code/checks/independent.wls~$mp = 'C:\\Program Files\\Maple 2025\\bin.X86_64_WINDOWS'~& \"$mp\\cmaple.exe\" -q code/checks/pair.mpl~& \"$mp\\cmaple.exe\" -q code/checks/matching.mpl"
       },
       {
         "status": "assumed",
@@ -4841,6 +5020,16 @@
         "status": "assumed",
         "role": "code",
         "text": "python code/build.py emit~python code/build.py verify~python code/build.py build"
+      },
+      {
+        "status": "assumed",
+        "role": "meta",
+        "text": "For an adversarial gate test with temporary copies, the page rendering check and the repository code layout check, install Poppler with pdfinfo and pdftoppm on the command path. Use a checkout with the cited check commits in its history."
+      },
+      {
+        "status": "assumed",
+        "role": "code",
+        "text": "python code/verify.py"
       },
       {
         "status": "assumed",
@@ -4890,12 +5079,12 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "python code/checks/model.py~python code/checks/lord.py~python code/checks/curvature.py~python code/checks/gravity.py~python code/checks/loops.py~python code/checks/extensions.py~python code/checks/witness.py~python code/checks/figures.py"
+        "text": "python code/checks/model.py~python code/checks/lord.py~python code/checks/curvature.py~python code/checks/gravity.py~python code/checks/loops.py~python code/checks/extensions.py~python code/checks/witness.py~python code/checks/matching.py~python code/checks/figures.py"
       },
       {
         "status": "assumed",
         "role": "meta",
-        "text": "M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices."
+        "text": "M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. D1 to D3 and P5 test the heavy scalar reduction, finite ensemble and radial variation. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices."
       },
       {
         "status": "assumed",
@@ -4905,7 +5094,7 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "cmake -S code/checks/c -B build/native -G \"Visual Studio 17 2022\" -A x64~cmake --build build/native --config Release~& build/native/Release/pair_checks.exe~cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml"
+        "text": "cmake -S code/checks/c -B code/build/native -G \"Visual Studio 17 2022\" -A x64~cmake --build code/build/native --config Release~& code/build/native/Release/pair_checks.exe~cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml"
       },
       {
         "status": "assumed",
@@ -4915,7 +5104,7 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "$ws = 'C:\\Program Files\\Wolfram Research\\WolframScript'~& \"$ws\\wolframscript.exe\" -file code/checks/independent.wls~$mp = 'C:\\Program Files\\Maple 2025\\bin.X86_64_WINDOWS'~& \"$mp\\cmaple.exe\" -q code/checks/pair.mpl"
+        "text": "$ws = 'C:\\Program Files\\Wolfram Research\\WolframScript'~& \"$ws\\wolframscript.exe\" -file code/checks/independent.wls~$mp = 'C:\\Program Files\\Maple 2025\\bin.X86_64_WINDOWS'~& \"$mp\\cmaple.exe\" -q code/checks/pair.mpl~& \"$mp\\cmaple.exe\" -q code/checks/matching.mpl"
       },
       {
         "status": "assumed",
@@ -4946,6 +5135,16 @@
         "status": "assumed",
         "role": "code",
         "text": "python code/build.py emit~python code/build.py verify~python code/build.py build"
+      },
+      {
+        "status": "assumed",
+        "role": "meta",
+        "text": "For an adversarial gate test with temporary copies, the page rendering check and the repository code layout check, install Poppler with pdfinfo and pdftoppm on the command path. Use a checkout with the cited check commits in its history."
+      },
+      {
+        "status": "assumed",
+        "role": "code",
+        "text": "python code/verify.py"
       },
       {
         "status": "assumed",
@@ -4995,12 +5194,12 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "python code/checks/model.py~python code/checks/lord.py~python code/checks/curvature.py~python code/checks/gravity.py~python code/checks/loops.py~python code/checks/extensions.py~python code/checks/witness.py~python code/checks/figures.py"
+        "text": "python code/checks/model.py~python code/checks/lord.py~python code/checks/curvature.py~python code/checks/gravity.py~python code/checks/loops.py~python code/checks/extensions.py~python code/checks/witness.py~python code/checks/matching.py~python code/checks/figures.py"
       },
       {
         "status": "assumed",
         "role": "meta",
-        "text": "M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices."
+        "text": "M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. D1 to D3 and P5 test the heavy scalar reduction, finite ensemble and radial variation. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices."
       },
       {
         "status": "assumed",
@@ -5010,7 +5209,7 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "cmake -S code/checks/c -B build/native -G \"Visual Studio 17 2022\" -A x64~cmake --build build/native --config Release~& build/native/Release/pair_checks.exe~cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml"
+        "text": "cmake -S code/checks/c -B code/build/native -G \"Visual Studio 17 2022\" -A x64~cmake --build code/build/native --config Release~& code/build/native/Release/pair_checks.exe~cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml"
       },
       {
         "status": "assumed",
@@ -5020,7 +5219,7 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "$ws = 'C:\\Program Files\\Wolfram Research\\WolframScript'~& \"$ws\\wolframscript.exe\" -file code/checks/independent.wls~$mp = 'C:\\Program Files\\Maple 2025\\bin.X86_64_WINDOWS'~& \"$mp\\cmaple.exe\" -q code/checks/pair.mpl"
+        "text": "$ws = 'C:\\Program Files\\Wolfram Research\\WolframScript'~& \"$ws\\wolframscript.exe\" -file code/checks/independent.wls~$mp = 'C:\\Program Files\\Maple 2025\\bin.X86_64_WINDOWS'~& \"$mp\\cmaple.exe\" -q code/checks/pair.mpl~& \"$mp\\cmaple.exe\" -q code/checks/matching.mpl"
       },
       {
         "status": "assumed",
@@ -5051,6 +5250,16 @@
         "status": "assumed",
         "role": "code",
         "text": "python code/build.py emit~python code/build.py verify~python code/build.py build"
+      },
+      {
+        "status": "assumed",
+        "role": "meta",
+        "text": "For an adversarial gate test with temporary copies, the page rendering check and the repository code layout check, install Poppler with pdfinfo and pdftoppm on the command path. Use a checkout with the cited check commits in its history."
+      },
+      {
+        "status": "assumed",
+        "role": "code",
+        "text": "python code/verify.py"
       },
       {
         "status": "assumed",
@@ -5100,12 +5309,12 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "python code/checks/model.py~python code/checks/lord.py~python code/checks/curvature.py~python code/checks/gravity.py~python code/checks/loops.py~python code/checks/extensions.py~python code/checks/witness.py~python code/checks/figures.py"
+        "text": "python code/checks/model.py~python code/checks/lord.py~python code/checks/curvature.py~python code/checks/gravity.py~python code/checks/loops.py~python code/checks/extensions.py~python code/checks/witness.py~python code/checks/matching.py~python code/checks/figures.py"
       },
       {
         "status": "assumed",
         "role": "meta",
-        "text": "M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices."
+        "text": "M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. D1 to D3 and P5 test the heavy scalar reduction, finite ensemble and radial variation. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices."
       },
       {
         "status": "assumed",
@@ -5115,7 +5324,7 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "cmake -S code/checks/c -B build/native -G \"Visual Studio 17 2022\" -A x64~cmake --build build/native --config Release~& build/native/Release/pair_checks.exe~cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml"
+        "text": "cmake -S code/checks/c -B code/build/native -G \"Visual Studio 17 2022\" -A x64~cmake --build code/build/native --config Release~& code/build/native/Release/pair_checks.exe~cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml"
       },
       {
         "status": "assumed",
@@ -5125,7 +5334,7 @@
       {
         "status": "assumed",
         "role": "code",
-        "text": "$ws = 'C:\\Program Files\\Wolfram Research\\WolframScript'~& \"$ws\\wolframscript.exe\" -file code/checks/independent.wls~$mp = 'C:\\Program Files\\Maple 2025\\bin.X86_64_WINDOWS'~& \"$mp\\cmaple.exe\" -q code/checks/pair.mpl"
+        "text": "$ws = 'C:\\Program Files\\Wolfram Research\\WolframScript'~& \"$ws\\wolframscript.exe\" -file code/checks/independent.wls~$mp = 'C:\\Program Files\\Maple 2025\\bin.X86_64_WINDOWS'~& \"$mp\\cmaple.exe\" -q code/checks/pair.mpl~& \"$mp\\cmaple.exe\" -q code/checks/matching.mpl"
       },
       {
         "status": "assumed",
@@ -5156,6 +5365,16 @@
         "status": "assumed",
         "role": "code",
         "text": "python code/build.py emit~python code/build.py verify~python code/build.py build"
+      },
+      {
+        "status": "assumed",
+        "role": "meta",
+        "text": "For an adversarial gate test with temporary copies, the page rendering check and the repository code layout check, install Poppler with pdfinfo and pdftoppm on the command path. Use a checkout with the cited check commits in its history."
+      },
+      {
+        "status": "assumed",
+        "role": "code",
+        "text": "python code/verify.py"
       },
       {
         "status": "assumed",

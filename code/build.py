@@ -8,10 +8,10 @@ from source import books
 P=Path('documents')
 P.mkdir(exist_ok=True)
 commits=dict(M='033ae72',C='c2559f9',R='c2559f9',P='c2559f9',L='172a350',
-             G='7cffb17',O='b7e946f',F='9e8d0f7',X='d4ddeaa',W='4197f03',Y='4197f03')
-ranges=dict(M=5,G=5,L=51,O=3,X=4,W=22,Y=3)
+             G='7cffb17',O='b7e946f',F='9e8d0f7',X='d4ddeaa',W='4197f03',Y='4197f03',D='1339293')
+ranges=dict(M=5,G=5,L=51,O=3,X=4,W=22,Y=3,D=3)
 ids={a+str(i) for a,n in ranges.items() for i in range(1,n+1)}
-ids.update(('L7a','L5S','F','C2','C5','P2','P4','R5'))
+ids.update(('L7a','L5S','F','C2','C5','P2','P4','P5','R5'))
 # Non-physics entries carry an explicit editorial or convention assumption.
 def parse(name,title,src):
     rows=[]
@@ -27,7 +27,7 @@ def parse(name,title,src):
                 mode,key=key[1:].split(':')
             checks=key.split(',')
             if set(checks)-ids:raise ValueError(line)
-            entry={'status':'computed','checks':{v:commits[v[0]] for v in checks},'role':mode,'text':body}
+            entry={'status':'computed','checks':{v:('1339293' if v=='P5' else commits[v[0]]) for v in checks},'role':mode,'text':body}
         rows.append(entry)
     return {'title':title,'records':rows}
 def register():
@@ -58,7 +58,7 @@ def render(name,book):
                     r'{\raggedright\LARGE\bfseries '+escaped(title)+r'\par}\vspace{5pt}\hrule\vspace{4pt}'])
     else:
         tex.extend([r'\title{Toward Quantum Gravity}',r'\author{Patrick Lee Nash, Ph.D.}',r'\affiliation{PROJECT QuantumGravity}'])
-    md=['# '+title,'Patrick Lee Nash, Ph.D.  \nPROJECT QuantumGravity' if main else 'PROJECT QuantumGravity']
+    md=['# '+title,'Patrick Lee Nash, Ph.D.\n\nPROJECT QuantumGravity' if main else 'PROJECT QuantumGravity']
     if main or (len(book['records'])>20 and not name.endswith('-provenance')):
         md+=['## Contents','\n'.join('- '+r['text'] for r in book['records'] if r['role']=='#')]
         if not main:tex.append(r'\tableofcontents')
@@ -81,7 +81,7 @@ def render(name,book):
             md.append(''+chr(96)*3+'powershell\n'+b.replace('~','\n')+'\n'+chr(96)*3)
         elif role.startswith('fig-'):
             fig=role[4:]
-            tex.append(r'\begin{figure}[!tb]\centering\includegraphics[width='+('0.91' if main else '0.58')+r'\linewidth]{../figures/'+fig+r'.pdf}\caption{'+escaped(b)+tag+r'}\end{figure}')
+            tex.append(r'\begin{figure}[!htbp]\centering\includegraphics[width='+('0.91' if main else '0.58')+r'\linewidth]{../figures/'+fig+r'.pdf}\caption{'+escaped(b)+tag+r'}\end{figure}')
             md.append('!['+fig+'](../figures/'+fig+'.png)\n\n'+b+mtag)
         else:
             label={'def':'Definition. ','assume':'Assumption. ','note':'NOT COMPUTED. '}.get(role,'')
@@ -97,7 +97,7 @@ def render(name,book):
             md.append(str(j)+'. '+r)
         tex.append(r'\end{thebibliography}')
     tex.append(r'\end{document}')
-    return {'.tex':'\n'.join(tex)+'\n','.md':'\n\n'.join(md)+'\n'}
+    return {'.tex':'\n'.join(tex)+'\n','.md':'\n'.join(x.rstrip() for x in '\n\n'.join(md).splitlines())+'\n'}
 def gate(data,names):
     if register()!=data:sys.exit("Unregistered source or changed ledger")
     unknown={p.stem for p in P.glob('*.tex')}-set(data)

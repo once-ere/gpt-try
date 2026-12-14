@@ -13,7 +13,7 @@
 {\color{ink}\small\bfseries PROJECT QuantumGravity\par}\vspace{3pt}
 {\raggedright\LARGE\bfseries MASTER provenance and symbol dictionary\par}\vspace{5pt}\hrule\vspace{4pt}
 \section{Symbol decisions by input}
-The M31 context fixes signature, chiral order, the map of quaternion units, spinor charge basis and the distinction between operators and numerical columns. The scanned paper by E. A. Lord, Proc. Cambridge Philos. Soc. 69, 423--442 (1971), uses a different spin label, an opposite chirality convention, derivative-last affine indices and a minus spin connection. The task statement supplies the proposed symmetry, potential and restrictions. The project rules supply the execution and evidence requirements. The unrelated dimension-specific notebooks and papers are outside this input set.
+The M31 context fixes signature, chiral order, the map of quaternion units, spinor charge basis and the distinction between operators and numerical columns. The scanned paper by E. A. Lord, Proc. Cambridge Philos. Soc. 69, 423--442 (1971), uses a different spin label, an opposite chirality convention, derivative-last affine indices and a minus spin connection. The task statement supplies the proposed symmetry, potential and restrictions. The project rules supply the execution and evidence requirements. The project root contains code for reproducible calculations, documents for reader outputs, figures for plots and results for test records. Local notebooks are private inputs excluded from version control. The unrelated dimension-specific notebooks and papers are outside this input set.
 
 Definition. A suffix LL preserves a named M31 object. Plain frame gamma matrices mean the numerical matrices $\gamma_{\rm LL}$ with a frame label. Coordinate gamma matrices are $Y^\mu$. $\mathsf{Sing}=C_{\rm LL}\gamma^{\rm ch}_{\rm LL}$ is the invariant two-spinor pairing form, with $C_{\rm LL}=i\gamma^2\gamma^0$. $E=i\sigma_2$ is the skew form $\mathsf E_{\rm LL}$. The displayed $J^{AB}$ is a Clifford bivector, distinct from an angular momentum generator $J^j_{\rm LL}$.
 
@@ -62,7 +62,7 @@ Definition. $\widehat\Psi_{\rm ds},m_{\rm ds}$ denote a single dark field and ma
 
 Definition. $\mathsf{Sing},P_{ab},G_{\rm c}$ are the spin pairing form, pair tensor and contact strength. $D,H,\Phi$ are a symmetric scalar, doublet scalar and generic condensate field. $v,w$ set their selected doublet and tensor values. $V_0,V_1,V_2,V_3,V_Y$ denote offset, contact, two scalar potentials and Yukawa interaction. $\lambda_H,\lambda_D,\beta,M_D,y_{\rm d}$ denote scalar coefficients, mass parameter and Yukawa coupling. $\mu_{\rm ds}^2,\lambda_{\rm ds}$ are the original trial coefficients. $Q_{\rm Lord}$ is the unbroken dark generator.
 
-Definition. In the reduced model $N,N_f,\mathcal B,c_{js},\mathcal K$ denote orbital count, particle number, collective pair annihilation, one-mode annihilation and grand Hamiltonian. $b,k$ count blocked orbitals and pairs. $\xi,G,E_0$ are one-particle energy, attraction and energy unit. $\mathcal E,d$ are exact energies and multiplicities. $\Delta,x,\kappa,n,u,\phi,\Phi$ denote pair field, its magnitude, anomalous density, occupation, mixing angle, phase and trial state in ket notation. $h,E_x$ are the auxiliary matrix and positive eigenvalue. $K_0,J,\mathcal S,k_{ij},\mathrm{Tr}$ denote the free inverse kernel, two-point source, propagator, integrated off-diagonal entries and frequency trace. $\tau,\epsilon,\omega$ are imaginary time, slice width and frequency.
+Definition. In the reduced model $N,N_f,\mathcal B,c_{js},\mathcal K$ denote orbital count, particle number, collective pair annihilation, one-mode annihilation and grand Hamiltonian. $b,k$ count blocked orbitals and pairs. $\xi,G,E_0$ are one-particle energy, attraction and energy unit. $\mathcal E,d$ are exact energies and multiplicities. $\Delta,x,\kappa,n,u,\phi,\Phi$ denote pair field, its magnitude, anomalous density, occupation, mixing angle, phase and trial state in ket notation. $h,E_x$ are the auxiliary matrix and positive eigenvalue. $K_0,J,\mathcal S,k_{ij},\mathrm{Tr}$ denote the free inverse kernel, two-point source, propagator, integrated off-diagonal entries and frequency trace. $\tau,\epsilon,\omega$ are imaginary time, slice width and frequency. In the scalar reduction $d,c_0,R_{\rm s},\mathcal V$ denote the retained component, alignment, rest projection and volume. In the ensemble $\nu,j$ denote mean count and segment index.
 
 Definition. In the background examples $a,H_{\rm c},\rho,p,f$ are scale factor, expansion rate, density, pressure and homogeneous real amplitude. $N(x),L,E_{\rm coord}$ denote lapse, length scale and coordinate energy. In the two-body example $m,r,b,b_*,E_*$ denote mass, separation, trial size, minimizing size and minimum energy. Bracketed codes identify algebra tests. L follows Lord's Section 4 numbering. M, O, X and Y cover matter, loops and additional algebra. G marks geometry, F figures and W, C, P and R independent implementations.
 
@@ -86,16 +86,17 @@ python code/checks/gravity.py
 python code/checks/loops.py
 python code/checks/extensions.py
 python code/checks/witness.py
+python code/checks/matching.py
 python code/checks/figures.py
 \end{verbatim}
-M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices.
+M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. D1 to D3 and P5 test the heavy scalar reduction, finite ensemble and radial variation. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices.
 
 CMake 4.1.2 with the Visual Studio 2022 C toolchain and Windows SDK produced the C executable. Rust 1.91.1 with Cargo uses a separate workspace and a locked dependency-free manifest. The empty workspace section isolates the crate from an invalid ancestor manifest. C2 and C5 enumerate exchange parities and allowed angular momenta. R5 constructs occupation rows and bounds their lowest energy.
 
 \begin{verbatim}
-cmake -S code/checks/c -B build/native -G "Visual Studio 17 2022" -A x64
-cmake --build build/native --config Release
-& build/native/Release/pair_checks.exe
+cmake -S code/checks/c -B code/build/native -G "Visual Studio 17 2022" -A x64
+cmake --build code/build/native --config Release
+& code/build/native/Release/pair_checks.exe
 cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml
 \end{verbatim}
 The installed Wolfram 15.0.1 kernel ran W1 through W22. These include an independent chiral rank comparison, trace and curvature tests. Maple 2025 checked exact derivatives and exchange symmetry in P2 and P4. The owner authorized Windows applications and the batch engine. No ordinary differential equation integrator is used.
@@ -105,6 +106,7 @@ $ws = 'C:\Program Files\Wolfram Research\WolframScript'
 & "$ws\wolframscript.exe" -file code/checks/independent.wls
 $mp = 'C:\Program Files\Maple 2025\bin.X86_64_WINDOWS'
 & "$mp\cmaple.exe" -q code/checks/pair.mpl
+& "$mp\cmaple.exe" -q code/checks/matching.mpl
 \end{verbatim}
 MATLAB R2025a is unexecuted. The installed application rejected its license at startup with error minus 8.2 on the original launch and on one owner-requested retry. No MATLAB output is counted. The owner authorized continuation. This invocation is recorded for reproduction after activation. It is the exception to the verified runs.
 
@@ -121,6 +123,11 @@ Use MiKTeX with pdfLaTeX, Latin Modern, amsmath, amssymb, graphicx, xcolor, geom
 python code/build.py emit
 python code/build.py verify
 python code/build.py build
+\end{verbatim}
+For an adversarial gate test with temporary copies, the page rendering check and the repository code layout check, install Poppler with pdfinfo and pdftoppm on the command path. Use a checkout with the cited check commits in its history.
+
+\begin{verbatim}
+python code/verify.py
 \end{verbatim}
 The verification covers the printed records and their check references. The compiler does not try to prove natural-language statements. Program output and tested parameter choices delimit the conclusions. The author's affiliation is a placeholder. Submission is reserved to the author.
 

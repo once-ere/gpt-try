@@ -2,7 +2,7 @@
 
 PROJECT QuantumGravity
 
-The registered calculation identifiers are C5, F, M4, M5, P4, R5, W18, X3, Y3.
+The registered calculation identifiers are C5, D1, D2, F, M2, M4, M5, P4, P5, R5, W18, X3, Y3.
 
 ## Inputs and conventions
 
@@ -27,17 +27,18 @@ python code/checks/gravity.py
 python code/checks/loops.py
 python code/checks/extensions.py
 python code/checks/witness.py
+python code/checks/matching.py
 python code/checks/figures.py
 ```
 
-M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices.
+M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. D1 to D3 and P5 test the heavy scalar reduction, finite ensemble and radial variation. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices.
 
 CMake 4.1.2 with the Visual Studio 2022 C toolchain and Windows SDK produced the C executable. Rust 1.91.1 with Cargo uses a separate workspace and a locked dependency-free manifest. The empty workspace section isolates the crate from an invalid ancestor manifest. C2 and C5 enumerate exchange parities and allowed angular momenta. R5 constructs occupation rows and bounds their lowest energy.
 
 ```powershell
-cmake -S code/checks/c -B build/native -G "Visual Studio 17 2022" -A x64
-cmake --build build/native --config Release
-& build/native/Release/pair_checks.exe
+cmake -S code/checks/c -B code/build/native -G "Visual Studio 17 2022" -A x64
+cmake --build code/build/native --config Release
+& code/build/native/Release/pair_checks.exe
 cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml
 ```
 
@@ -48,6 +49,7 @@ $ws = 'C:\Program Files\Wolfram Research\WolframScript'
 & "$ws\wolframscript.exe" -file code/checks/independent.wls
 $mp = 'C:\Program Files\Maple 2025\bin.X86_64_WINDOWS'
 & "$mp\cmaple.exe" -q code/checks/pair.mpl
+& "$mp\cmaple.exe" -q code/checks/matching.mpl
 ```
 
 MATLAB R2025a is unexecuted. The installed application rejected its license at startup with error minus 8.2 on the original launch and on one owner-requested retry. No MATLAB output is counted. The owner authorized continuation. This invocation is recorded for reproduction after activation. It is the exception to the verified runs.
@@ -67,6 +69,12 @@ Use MiKTeX with pdfLaTeX, Latin Modern, amsmath, amssymb, graphicx, xcolor, geom
 python code/build.py emit
 python code/build.py verify
 python code/build.py build
+```
+
+For an adversarial gate test with temporary copies, the page rendering check and the repository code layout check, install Poppler with pdfinfo and pdftoppm on the command path. Use a checkout with the cited check commits in its history.
+
+```powershell
+python code/verify.py
 ```
 
 The verification covers the printed records and their check references. The compiler does not try to prove natural-language statements. Program output and tested parameter choices delimit the conclusions. The author's affiliation is a placeholder. Submission is reserved to the author.

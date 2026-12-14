@@ -12,3 +12,12 @@ __pycache__/
 *Notes.bib
 General relativity from gauge invariance.pdf
 !results/*.log
+
+# Private local research inputs. Only generated documents and figures belong in Git.
+/code/local-notebooks/
+/*.nb
+/*.pdf
+/prompt*.txt
+/context_M31.md
+/*HARD RULES*.md
+/tmp/
