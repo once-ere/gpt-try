@@ -1,0 +1,37 @@
+UpdateCTestConfiguration  from :./code/build/c-release/DartConfiguration.tcl
+Test project ./code/build/c-release
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: pair_checks
+
+1: Test command: D:\Developer\github\gpt-try\code\build\c-release\Release\pair_checks.exe
+1: Working Directory: ./code/build/c-release
+1: Test timeout computed to be: 10000000
+1: C2 channel 0 antisymmetrized squared norm 0
+1: C2 channel 1 antisymmetrized squared norm 32
+1: C2 channel 2 antisymmetrized squared norm 32
+1: C2 channel 3 antisymmetrized squared norm 32
+1: C5 levels -4.0 -3.0, saddle pole 2.00000000
+1/2 Test #1: pair_checks ......................   Passed    0.02 sec
+test 2
+    Start 2: gravity_checks
+
+2: Test command: D:\Developer\github\gpt-try\code\build\c-release\Release\gravity_checks.exe
+2: Working Directory: ./code/build/c-release
+2: Test timeout computed to be: 10000000
+2: C6 source=0.0 ground=-4.000000000000 first=-3.000000000000 gap=1.000000000000
+2: C6 source=0.5 ground=-5.372281323269 first=-3.302775637732 gap=2.069505685537
+2: C7 source=0.0 field=1.936491673104 pole=2.000000000000 potential=-0.562500000000 n=0.750000000000
+2: C7 source=0.5 field=2.459923641996 pole=2.510223959022 potential=-1.049898788409 n=0.800814585407
+2: C8 all 96 independent directional derivatives zero; coefficient 3/16
+2/2 Test #2: gravity_checks ...................   Passed    0.03 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.08 sec
+
