@@ -1,0 +1,8 @@
+Ledger exact match 21 documents
+Release SHA256 cbd9b9eee5b313d3dcb26cbe6ab8731ce86c723a1383e40d195e09b3f3f59d8d
+Released C executable matches archived output: pair_checks
+Released C executable matches archived output: gravity_checks
+Released C executable matches archived output: geometry_checks
+Released Rust executable matches archived output
+Released Wolfram native image passed
+Released notebook: six inputs evaluated in order. Both spectra, pair field and ten scalar modes passed.
