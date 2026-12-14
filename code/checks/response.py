@@ -51,6 +51,13 @@ f=s.sqrt(n*(2-n))/2
 assert s.simplify(ks.subs(k,f).diff(n).subs({n:1-xi/e,j:x-g*x/(2*e)}))==0
 assert s.simplify(ks.subs(k,f).diff(n,2)-g/2-j/(2*(n*(2-n))**Q(3,2))*2)==0
 print("A2 frozen source stationarity, equality, positive density curvature")
+# Restricted propagator families must be differentiated along k(x).
+k_of_x=x/(2*e)
+kp=k_of_x.diff(x)
+assert s.simplify(kp-xi**2/(2*e**3))==0
+assert s.simplify(cjt.subs(k,k_of_x).diff(x)-2*kp*(x-j-g*k_of_x))==0
+assert s.simplify(hs.diff(x)-2*(x-j-g*k_of_x)/g)==0
+print("A7 derivative along the CJT propagator family and HS gradient agree at the root")
 # Expand only degree two using one scale variable. This includes the
 # determinant term and keeps the symmetric tensor norm canonical.
 v=s.symbols("v:10",real=True)
