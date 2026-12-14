@@ -1,0 +1,4 @@
+Y1 upper chiral two-form Matrix([[0, 1 - t**2, I*t**2 + I, -2*t], [t**2 - 1, 0, 2*I*t, -t**2 - 1], [-I*t**2 - I, -2*I*t, 0, I*t**2 - I], [2*t, t**2 + 1, -I*t**2 + I, 0]]) trace-free product
+Y2 curvature, derivative, torsion product [-1, -1, 0]
+Y2 curvature, derivative, torsion product [-1, -2, 1]
+Y3 square splitting, stationary energy and adjacent pair states

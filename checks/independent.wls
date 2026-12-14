@@ -57,5 +57,8 @@ test["W18",zero[D[n/2-n (2-n),n]/.n->3/4] && zero[(2 x z-4 z^2-x^2/4)/.z->x/4]];
 test["W19",zero[Table[cy[Function[{a,b,c},comm[aa[[a]],comm[aa[[b]],aa[[c]]]]],i,j,k],{i,4},{j,4},{k,4}]]];
 test["W20",zero[Table[Tr[eta.aa[[i]].eta],{i,4}]] && zero[Table[aa[[i]].eta+eta.Transpose[aa[[i]]],{i,4}]]];
 test["W21",zero[Table[D[1+k x,x,x],{k,3}]] && zero[D[Exp[-3 h t/2],t]+3 h Exp[-3 h t/2]/2]];
+(* Test all coefficients of the trace separately in the polynomial basis. *)
+pol=Table[{1,t}.pp[i,j].{1,t},{i,4},{j,4}];
+test["W22",zero[pol.eta.pol]];
 Print["Independent Wolfram checks complete"];
 Exit[0];
