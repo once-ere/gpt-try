@@ -52,6 +52,10 @@ static void spectrum(double source){
     double vals[DIM];
     for(int j=0;j<DIM;++j) vals[j]=h[j][j];
     qsort(vals,DIM,sizeof *vals,order_double);
+    /* Optional machine-readable output includes all degeneracies, in order. */
+    if(getenv("QG_EXPORT")){
+        for(int i=0;i<DIM;++i) printf("LEVEL %.1f %d %.17g\n",source,i,vals[i]);
+    }
     if(source==0){
         double levels[]={-4,-3,-1.5,0,.5,1,1.5,2};
         int multiplicity[]={1,2,16,29,16,54,96,42},pos=0;

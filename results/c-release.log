@@ -29,7 +29,7 @@ test 2
 2: C7 source=0.0 field=1.936491673104 pole=2.000000000000 potential=-0.562500000000 n=0.750000000000
 2: C7 source=0.5 field=2.459923641996 pole=2.510223959022 potential=-1.049898788409 n=0.800814585407
 2: C8 all 96 independent directional derivatives zero; coefficient 3/16
-2/3 Test #2: gravity_checks ...................   Passed    0.01 sec
+2/3 Test #2: gravity_checks ...................   Passed    0.03 sec
 test 3
     Start 3: geometry_checks
 
@@ -39,7 +39,7 @@ test 3
 3: C9 Clifford anticommutators, commutators, all projections, local sign and two background curvatures PASS
 3: C10 4096 polarized Moufang and composition tests; associator 2 e7 PASS
 3: C11 neutral generator, gauge and radial masses, bond phase curvature PASS
-3/3 Test #3: geometry_checks ..................   Passed    0.02 sec
+3/3 Test #3: geometry_checks ..................   Passed    0.01 sec
 
 100% tests passed, 0 tests failed out of 3
 

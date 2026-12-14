@@ -68,6 +68,12 @@ fn close(a: f64, b: f64) {
 pub fn check_levels() {
     for h in [0., 0.5] {
         let v = spectrum(h);
+        // Export sorted levels, preserving every repeated eigenvalue.
+        if std::env::var_os("QG_EXPORT").is_some() {
+            for (i, e) in v.iter().enumerate() {
+                println!("LEVEL {h:.1} {i} {e:.17}");
+            }
+        }
         if h == 0. {
             let expected = [
                 (-4., 1),
