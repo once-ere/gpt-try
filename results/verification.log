@@ -1,5 +1,7 @@
 Ledger exact match 21 documents
-Registered records 1211
+Registered records 1237
+52 Section 4 items linked to executed test groups and three records
+Document trios, companion provenance and 11 figure pairs verified
 Ledger exact match 1 documents
 Refusal test passed: Ledger mismatch in Toward-Quantum-Gravity.tex
 Refusal test passed: Unregistered document: {'unregistered'}
@@ -22,7 +24,7 @@ Gravitation-provenance 4
 Pairing-provenance 4
 Task-record-provenance 4
 Handoff-provenance 4
-Cover-letter-provenance 3
-Submission-information-provenance 3
-Rendered pages 158
+Cover-letter-provenance 4
+Submission-information-provenance 4
+Rendered pages 160
 Tracked code placement OK

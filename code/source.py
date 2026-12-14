@@ -129,6 +129,8 @@ meta|Use MiKTeX with pdfLaTeX, Latin Modern, amsmath, amssymb, graphicx, xcolor,
 code|python code/build.py emit~python code/build.py verify~python code/build.py build
 meta|For an adversarial gate test with temporary copies, the page rendering check and the repository code layout check, install Poppler with pdfinfo and pdftoppm on the command path. Use a checkout with the cited check commits in its history.
 code|python code/verify.py
+meta|For a separate test of the published Windows archive, run the replay command. It verifies the pinned archive digest, extracts the release into an isolated temporary directory and compares all four executable outputs with the recorded results. One Wolfram kernel loads the extracted native image. Another executes all six notebook inputs in order with the extracted directory supplying the front end location. The package command then checks the binary inventory and both complete spectral tables. It assembles and reads back the article, supplemental material and author archives under build/submission. The article and supplemental archives retain the relative figure paths. The cover letter remains separate.
+code|python code/replay.py~python code/package.py
 meta|The verification covers the printed records and their check references. The compiler does not try to prove natural-language statements. Program output and tested parameter choices delimit the conclusions. The author's affiliation is a placeholder. Submission is reserved to the author.
 """
 books['Lord-study-provenance']=("Provenance for the study of Lord's gauge theory",provenance)

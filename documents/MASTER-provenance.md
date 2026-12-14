@@ -193,6 +193,13 @@ For an adversarial gate test with temporary copies, the page rendering check and
 python code/verify.py
 ```
 
+For a separate test of the published Windows archive, run the replay command. It verifies the pinned archive digest, extracts the release into an isolated temporary directory and compares all four executable outputs with the recorded results. One Wolfram kernel loads the extracted native image. Another executes all six notebook inputs in order with the extracted directory supplying the front end location. The package command then checks the binary inventory and both complete spectral tables. It assembles and reads back the article, supplemental material and author archives under build/submission. The article and supplemental archives retain the relative figure paths. The cover letter remains separate.
+
+```powershell
+python code/replay.py
+python code/package.py
+```
+
 The verification covers the printed records and their check references. The compiler does not try to prove natural-language statements. Program output and tested parameter choices delimit the conclusions. The author's affiliation is a placeholder. Submission is reserved to the author.
 
 ## Decisions and scope of the calculations
