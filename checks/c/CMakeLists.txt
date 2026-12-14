@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.15)
+project(pair_checks C)
+add_executable(pair_checks test.c)
+set_property(TARGET pair_checks PROPERTY C_STANDARD 11)
+if(NOT MSVC)
+  target_link_libraries(pair_checks PRIVATE m)
+endif()
