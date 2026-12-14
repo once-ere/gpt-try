@@ -1,3 +1,5 @@
+R11 4096 polarized compositions and Moufang identities plus both inverse laws PASS
+R12 gauge and scalar mass blocks, phase curvature and lattice frequencies PASS
 R9 explicit 4x4 Clifford, boost, local connection, FLRW and static transport PASS
 R10 spin-two ranks modulo 101: 8 8 8 stacked 8
 R8 stationary contorsion 120 exact directional checks

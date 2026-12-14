@@ -1,11 +1,11 @@
 """Build and exercise independent Windows x64 research programs from the root.
 
 Usage: python code/native.py [all|c|rust|wolfram]
-An all build also compares every ordered eigenvalue, writes a signed-by-hash
+An all build also compares every ordered eigenvalue, writes a SHA-256
 inventory of the deliverables and archives just those files. No external data.
 """
 from pathlib import Path
-import argparse, csv, hashlib, io, json, math, os, re, subprocess, sys, zipfile
+import argparse, csv, hashlib, io, json, math, os, subprocess, zipfile
 import build
 
 ROOT=Path(__file__).resolve().parent.parent
@@ -19,6 +19,9 @@ def run(*args, export=False):
     cmd=list(map(str,args))
     print("Running",cmd[0].split("\\")[-1],*cmd[1:],flush=True)
     env=os.environ.copy()
+    if str(args[0])=="cargo":
+        # Keep local Rust installation and user directory names out of the executables.
+        env["RUSTFLAGS"]=env.get("RUSTFLAGS","")+" --remap-path-prefix="+str(Path.home())+"=/home --remap-path-prefix="+str(ROOT)+"=/project"
     if export: env["QG_EXPORT"]="1"
     else: env.pop("QG_EXPORT",None)
     result=subprocess.run(cmd,capture_output=True,timeout=300,env=env)

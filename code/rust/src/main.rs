@@ -2,8 +2,11 @@
 //! occupied in one of two ways, or paired. Pair hopping has even parity.
 mod connection;
 mod geometry;
+mod matter;
 mod pair;
 fn main() {
+    matter::loop_laws();
+    matter::modes();
     geometry::clifford();
     geometry::spin_two();
     connection::check();
