@@ -1,0 +1,3 @@
+D1 projected coefficient 2, Gc=y yc/(4 M^2), G=4 N Gc/V, source retained if c is nonzero
+D2 support points [(0, 0), (2, -3), (4, -4), (6, -3), (8, 0)] ensemble slopes [-3/2, -1/2, 1/2, 3/2] jump 1; odd cost 5/2
+D3 lower alignment and doublet radial curvature at fixed effective v
