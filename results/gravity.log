@@ -1,0 +1,4 @@
+G1 FLRW Ricci scalar 6*(-a(t)*Derivative(a(t), (t, 2)) - Derivative(a(t), t)**2)/a(t)**2 Einstein Matrix([[3*Derivative(a(t), t)**2/a(t)**2, -2*a(t)*Derivative(a(t), (t, 2)) - Derivative(a(t), t)**2, -2*a(t)*Derivative(a(t), (t, 2)) - Derivative(a(t), t)**2, -2*a(t)*Derivative(a(t), (t, 2)) - Derivative(a(t), t)**2]])
+G2 static Ricci scalar 2*Derivative(N(x), (x, 2))/N(x) Einstein Matrix([[0, 0, Derivative(N(x), (x, 2))/N(x), Derivative(N(x), (x, 2))/N(x)]])
+G3 rank 20 curvature contraction, internal commutator and product covariance
+G4 symmetric metric and volume variation, triple cancellation, homogeneous fluid and dust; G5 Newtonian trial -G_N*mass**2/b + 1/(b**2*mass)
