@@ -1,8 +1,10 @@
 
-running 3 tests
+running 5 tests
 test connection::all_components ... ok
+test geometry::matrix_identities ... ok
+test geometry::spin_two_minors ... ok
 test pair::all_levels ... ok
 test pair::density_and_pair_fields ... ok
 
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 

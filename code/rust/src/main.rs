@@ -1,8 +1,11 @@
 //! Direct occupation basis test. Each base-4 digit is empty, singly
 //! occupied in one of two ways, or paired. Pair hopping has even parity.
 mod connection;
+mod geometry;
 mod pair;
 fn main() {
+    geometry::clifford();
+    geometry::spin_two();
     connection::check();
     pair::check_levels();
     pair::check_stationarity();

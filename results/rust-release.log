@@ -1,3 +1,5 @@
+R9 explicit 4x4 Clifford, boost, local connection, FLRW and static transport PASS
+R10 spin-two ranks modulo 101: 8 8 8 stacked 8
 R8 stationary contorsion 120 exact directional checks
 R6 source=0.0 ground=-4.000000000000 first=-3.000000000000 gap=1.000000000000
 R6 source=0.5 ground=-5.372281323269 first=-3.302775637732 gap=2.069505685537
