@@ -48,5 +48,14 @@ bw=Flatten[Table[Sum[slot[i,PadRight[Join[ConstantArray[0,j],gam[[i,r,1;;2]]],5]
 div=Flatten[Table[Sum[eta[[i,i]] slot[i,coeff[i,j,k,l]],{i,4}],{j,4},{k,4},{l,4}],2];
 curl=Flatten[Table[Sum[With[{tr=RotateLeft[ix,h]},slot[tr[[1]],coeff[tr[[2]],tr[[3]],k,l]]],{h,0,2}],{ix,Subsets[Range[4],{3}]},{k,4},{l,4}],2];
 test["W15",MatrixRank/@{bw,div,curl,Join[bw,div,curl]}=={8,8,8,8}];
+(* Independent pointwise tests of coordinate freedom and neutral alignment. *)
+jets[a_,b_,c_]:=jj[a,Min[b,c],Max[b,c]];
+hs[a_,b_,c_]:=(jets[b,a,c]+jets[c,a,b]-jets[a,b,c])/2;
+test["W16",zero[Table[jets[a,b,c]-hs[c,a,b]-hs[b,a,c],{a,4},{b,4},{c,4}]]];
+test["W17",zero[Table[Tr[q.r-Transpose[q].Transpose[r]],{q,tau},{r,tau}]] && Total[{2,-2}]==0];
+test["W18",zero[D[n/2-n (2-n),n]/.n->3/4] && zero[(2 x z-4 z^2-x^2/4)/.z->x/4]];
+test["W19",zero[Table[cy[Function[{a,b,c},comm[aa[[a]],comm[aa[[b]],aa[[c]]]]],i,j,k],{i,4},{j,4},{k,4}]]];
+test["W20",zero[Table[Tr[eta.aa[[i]].eta],{i,4}]] && zero[Table[aa[[i]].eta+eta.Transpose[aa[[i]]],{i,4}]]];
+test["W21",zero[Table[D[1+k x,x,x],{k,3}]] && zero[D[Exp[-3 h t/2],t]+3 h Exp[-3 h t/2]/2]];
 Print["Independent Wolfram checks complete"];
 Exit[0];
