@@ -1,6 +1,8 @@
-# Provenance for the study of Lord's gauge theory
+# Provenance for Lord's gauge theory of gravitation, read and understood
 
 PROJECT QuantumGravity
+
+The registered calculation identifiers are G1, G2, G3, L1, L10, L11, L12, L13, L14, L15, L16, L17, L18, L19, L2, L20, L21, L22, L23, L24, L25, L26, L27, L28, L29, L3, L30, L31, L32, L33, L34, L35, L36, L37, L38, L39, L4, L40, L41, L42, L43, L44, L45, L46, L47, L48, L49, L5, L50, L51, L5S, L6, L7, L7a, L8, L9, O2, O3, W1, W13, W14, W15, W16, W19, W2, W20, W22, W4, W5, W6, X1, Y1, Y2.
 
 ## Inputs and conventions
 
@@ -18,14 +20,14 @@ All twenty scanned pages were inspected, with enlarged review of the connection 
 Start at the root of the clean checkout of https://github.com/once-ere/gpt-try.git on Windows in PowerShell. Use Python 3.14.5, SymPy 1.14.0, NumPy 2.4.6 and Matplotlib 3.11.0. Run with assertions enabled. Each program exits on a failed assertion. The following algebraic checks require neither an evolution solver nor a downloaded physics dataset.
 
 ```powershell
-python checks/model.py
-python checks/lord.py
-python checks/curvature.py
-python checks/gravity.py
-python checks/loops.py
-python checks/extensions.py
-python checks/witness.py
-python checks/figures.py
+python code/checks/model.py
+python code/checks/lord.py
+python code/checks/curvature.py
+python code/checks/gravity.py
+python code/checks/loops.py
+python code/checks/extensions.py
+python code/checks/witness.py
+python code/checks/figures.py
 ```
 
 M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices.
@@ -33,38 +35,38 @@ M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model 
 CMake 4.1.2 with the Visual Studio 2022 C toolchain and Windows SDK produced the C executable. Rust 1.91.1 with Cargo uses a separate workspace and a locked dependency-free manifest. The empty workspace section isolates the crate from an invalid ancestor manifest. C2 and C5 enumerate exchange parities and allowed angular momenta. R5 constructs occupation rows and bounds their lowest energy.
 
 ```powershell
-cmake -S checks/c -B build/c -G "Visual Studio 17 2022" -A x64
-cmake --build build/c --config Release
-& build/c/Release/pair_checks.exe
-cargo run --locked --offline --manifest-path checks/rust/Cargo.toml
+cmake -S code/checks/c -B build/native -G "Visual Studio 17 2022" -A x64
+cmake --build build/native --config Release
+& build/native/Release/pair_checks.exe
+cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml
 ```
 
 The installed Wolfram 15.0.1 kernel ran W1 through W22. These include an independent chiral rank comparison, trace and curvature tests. Maple 2025 checked exact derivatives and exchange symmetry in P2 and P4. The owner authorized Windows applications and the batch engine. No ordinary differential equation integrator is used.
 
 ```powershell
 $ws = 'C:\Program Files\Wolfram Research\WolframScript'
-& "$ws\wolframscript.exe" -file checks/independent.wls
+& "$ws\wolframscript.exe" -file code/checks/independent.wls
 $mp = 'C:\Program Files\Maple 2025\bin.X86_64_WINDOWS'
-& "$mp\cmaple.exe" -q checks/pair.mpl
+& "$mp\cmaple.exe" -q code/checks/pair.mpl
 ```
 
 MATLAB R2025a is unexecuted. The installed application rejected its license at startup with error minus 8.2 on the original launch and on one owner-requested retry. No MATLAB output is counted. The owner authorized continuation. This invocation is recorded for reproduction after activation. It is the exception to the verified runs.
 
 ```powershell
 $ml = 'C:\Program Files\MATLAB\R2025a\bin'
-& "$ml\matlab.exe" -batch "run('checks/pair.m')"
+& "$ml\matlab.exe" -batch "run('code/checks/pair.m')"
 ```
 
 ## Document control
 
 The claims ledger contains the exact text, check identifiers and source commit prefixes for computed paragraphs. Editorial metadata, definitions, model choices and open questions are carried as assumptions with explicit roles. Identifiers at a paragraph's end apply to its calculations and displays. Illustrations cite their generator and underlying checks. A human or independent reader still needs to judge whether the stated checks support the scope of each claim.
 
-Use MiKTeX with pdfLaTeX, Latin Modern, amsmath, amssymb, graphicx, xcolor, geometry, hyperref and REVTeX 4.2 installed. The gate compares the source records, registered ledger and complete Markdown and TeX renderings. Each of three compilation passes rechecks the TeX. The following commands rebuild from the registered source. A changed paragraph needs deliberate registration after verification. The build never enrolls a change.
+Use MiKTeX with pdfLaTeX, Latin Modern, amsmath, amssymb, graphicx, xcolor, geometry, hyperref and REVTeX 4.2 installed. The gate compares the source records, registered ledger and complete Markdown and TeX renderings. Each of three compilation passes rechecks the TeX. Run from the checkout root. The following commands rebuild from the registered source. A changed paragraph needs deliberate registration after verification. The build never enrolls a change.
 
 ```powershell
-python build.py emit
-python build.py verify
-python build.py build
+python code/build.py emit
+python code/build.py verify
+python code/build.py build
 ```
 
 The verification covers the printed records and their check references. The compiler does not try to prove natural-language statements. Program output and tested parameter choices delimit the conclusions. The author's affiliation is a placeholder. Submission is reserved to the author.

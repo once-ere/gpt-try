@@ -53,13 +53,13 @@ def render(name,book):
 \allowdisplaybreaks
 \begin{document}"""]
     if not main:
-        tex.extend([r'\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}',
+        tex.extend([r'\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}',
                     r'{\color{ink}\small\bfseries PROJECT QuantumGravity\par}\vspace{3pt}',
-                    r'{\LARGE\bfseries '+escaped(title)+r'\par}\vspace{5pt}\hrule\vspace{4pt}'])
+                    r'{\raggedright\LARGE\bfseries '+escaped(title)+r'\par}\vspace{5pt}\hrule\vspace{4pt}'])
     else:
         tex.extend([r'\title{Toward Quantum Gravity}',r'\author{Patrick Lee Nash, Ph.D.}',r'\affiliation{PROJECT QuantumGravity}'])
     md=['# '+title,'Patrick Lee Nash, Ph.D.  \nPROJECT QuantumGravity' if main else 'PROJECT QuantumGravity']
-    if main or len(book['records'])>20:
+    if main or (len(book['records'])>20 and not name.endswith('-provenance')):
         md+=['## Contents','\n'.join('- '+r['text'] for r in book['records'] if r['role']=='#')]
         if not main:tex.append(r'\tableofcontents')
     refs=[]
@@ -81,7 +81,7 @@ def render(name,book):
             md.append(''+chr(96)*3+'powershell\n'+b.replace('~','\n')+'\n'+chr(96)*3)
         elif role.startswith('fig-'):
             fig=role[4:]
-            tex.append(r'\begin{figure}[htbp]\centering\includegraphics[width='+('0.97' if main else '0.58')+r'\linewidth]{../figures/'+fig+r'.pdf}\caption{'+escaped(b)+tag+r'}\end{figure}')
+            tex.append(r'\begin{figure}[!tb]\centering\includegraphics[width='+('0.91' if main else '0.58')+r'\linewidth]{../figures/'+fig+r'.pdf}\caption{'+escaped(b)+tag+r'}\end{figure}')
             md.append('!['+fig+'](../figures/'+fig+'.png)\n\n'+b+mtag)
         else:
             label={'def':'Definition. ','assume':'Assumption. ','note':'NOT COMPUTED. '}.get(role,'')
@@ -100,6 +100,8 @@ def render(name,book):
     return {'.tex':'\n'.join(tex)+'\n','.md':'\n\n'.join(md)+'\n'}
 def gate(data,names):
     if register()!=data:sys.exit("Unregistered source or changed ledger")
+    unknown={p.stem for p in P.glob('*.tex')}-set(data)
+    if unknown:sys.exit('Unregistered document: '+str(unknown))
     for name in names:
         for ext,expected in render(name,data[name]).items():
             if (P/(name+ext)).read_text(encoding='utf-8')!=expected:sys.exit("Ledger mismatch in "+name+ext)

@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[breaklinks=true,colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black]{hyperref}
+\definecolor{ink}{RGB}{28,75,95}
+\newcommand{\checkid}[1]{{\normalfont\scriptsize\color{ink}[#1]}}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks
+\begin{document}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+{\color{ink}\small\bfseries PROJECT QuantumGravity\par}\vspace{3pt}
+{\raggedright\LARGE\bfseries Three descriptions of one fermion pairing problem\par}\vspace{5pt}\hrule\vspace{4pt}
+\tableofcontents
+\section{One pairing problem, three descriptions}
+Assumption. A solvable reduction isolates the lower dark component in a fixed orientation. Keep $N$ degenerate orbitals with two spin modes each, with a global particle-number symmetry and no spatial dynamics. Fix $G>0$ as the collective attraction and $\xi>0$ as the one-particle energy relative to the chemical potential. Neither parameter is derived from gravity. The grand Hamiltonian, meaning energy minus chemical potential times particle number, is \[\begin{gathered}\mathcal K=\xi\widehat N_f-(G/N)\mathcal B^\dagger\mathcal B,\\ \mathcal B=\sum_{j=1}^N c_{j\downarrow}c_{j\uparrow},\quad\widehat N_f=\sum_{j,s}c^\dagger_{js}c_{js}.\end{gathered}\] Operators for different modes anticommute. A mode and its adjoint have anticommutator one. Retain the diagonal terms in the finite problem. This reduction is a benchmark for the local spin-zero channel. It omits gauge fluctuations, antiparticles, momentum dispersion and backreaction.
+
+\subsection{Finite spectrum before any mean field}
+A singly occupied orbital is blocked because neither creation nor removal of a pair is possible. Fix the identity and spin of every blocked orbital. For $b$ blocked orbitals and $k$ pairs each configuration has $k$ diagonal and $k(N-b-k)$ off-diagonal pair transfers. Two fermions crossing a spectator produce an even number of exchanges. Thus the equal-weight sum of configurations is an eigenstate with \[\mathcal E_{b,k}=\xi(2k+b)-(G/N)k(N-b-k+1).\] It is lowest in this block. Subtract its energy and the remaining quadratic form is $G/N$ times the sum of squared differences of amplitudes over unordered hopping edges. Equality forces equal amplitudes on the connected block. \checkid{M5, R5, C5, X3, Y3}
+
+Take $N=4$, $\xi=E_0/2$, $G=4E_0$, with arbitrary energy unit $E_0$. Building the $2^8$ occupation matrix gives a unique ground state $(\mathcal B^\dagger)^2|0\rangle/\sqrt{24}$ with energy $-4E_0$. There are six choices of two pairs, each counted twice. The two first excited states are normalized one- and three-pair sums with energy $-3E_0$. The unrestricted gap is $E_0$. The lowest odd state costs $5E_0/2$ above the ground state. At fixed particle count four the distinct energies are $(-4,0,2)E_0$, giving gap $4E_0$. \checkid{M5, C5, R5, X3}
+
+For a direct verification, number the occupation bits from zero. If bit $j$ of integer $a$ is occupied, $c_j$ clears it with sign $(-1)^{\mathrm{popcount}(a\bmod 2^j)}$, counting occupied lower bits. Otherwise it gives zero. Multiply the two matrices per orbital, sum them and form $\mathcal K$. Exact characteristic roots by connected block give the following energies and multiplicities in increasing order \[\begin{gathered}\mathcal E/E_0=(-4,-3,-3/2,0,1/2,1,3/2,2),\\ d=(1,2,16,29,16,54,96,42).\end{gathered}\] This also checks for nonsymmetric states between the displayed levels. \checkid{M5, C5}
+
+\begin{figure}[!tb]\centering\includegraphics[width=0.58\linewidth]{../figures/levels.pdf}\caption{Lowest energies by particle number. Lines connect separate sectors to guide the eye. The even minimum occurs at four particles. \checkid{M5, R5, F}}\end{figure}
+\subsection{Hubbard--Stratonovich auxiliary field}
+Definition. A Hubbard--Stratonovich transformation [4,5] rewrites a quadratic form in a composite operator as a Gaussian integral over an auxiliary field. It is an algebraic identity before one fixes that field at a stationary value. Here $\Delta$ is complex, $x=|\Delta|$ and $\kappa=\langle\mathcal B\rangle/N$ is the pair expectation per orbital in a phase-selected trial state.
+
+Use coherent-state variables on an imaginary-time slice of width $\epsilon>0$. Writing $\mathcal B^*$ for the independent conjugate symbol, complete the square \[\begin{aligned} &N|\Delta|^2/G-\Delta^*\mathcal B-\Delta\mathcal B^*\\ &=N|\Delta-G\mathcal B/N|^2/G-G\mathcal B^*\mathcal B/N.\end{aligned}\] Multiplication by $-\epsilon$ and integration over both real components with measure $\epsilon N\,d^2\Delta/(\pi G)$ removes the displaced Gaussian. This recovers the attractive term. Use normal ordering and take the time-slice limit before making the static approximation. \checkid{M4, P4}
+
+Assumption. For the shared approximation retain only a uniform pair mean field, replacing the collective pair by its expectation in one factor at a time. A mean field is this state-dependent average acting on one orbital. Discard fluctuations and the finite-size normal self-energy. Choose a real positive phase. Use the independent particle and hole column $(c_\uparrow,c_\downarrow^\dagger)^T$ once per orbital. Imaginary time is $\tau$ and $\omega$ is its Fourier frequency.
+
+The kinetic term is inherited from $\sum_s c_s^*\partial_\tau c_s$. The single block has Hamiltonian $h=\xi\sigma_3-x\sigma_1$, inverse propagator $i\omega-h$ and $h^2=(\xi^2+x^2)1_2$. Its eigenvalues are $\pm E_x$, $E_x=\sqrt{\xi^2+x^2}$. The fermionic Gaussian gives minus the logarithm of the determinant. Relative to $x=0$, the logarithm has argument $(\omega^2+E_x^2)/(\omega^2+\xi^2)$. Differentiate its integral with respect to $E_x$. Integration of $2E_x/(\omega^2+E_x^2)$ with measure $d\omega/(2\pi)$ gives one, so the integral is $E_x-\xi$. \checkid{M4, P4}
+
+The zero-temperature effective potential, energy per orbital of the constant trial field, is \[V_{\rm HS}=x^2/G+\xi-E_x,\quad V'_{\rm HS}=x(2/G-1/E_x).\] At $G\le2\xi$ it is minimized at zero. Above that value the derivative changes from negative to positive at $x_*=\sqrt{G^2/4-\xi^2}$, where $V''_{\rm HS}=8x_*^2/G^3$. The minimum is $-(G-2\xi)^2/(4G)$. The excitation energy of the quadratic quasiparticle, a mixture of particle and hole, is $E_* = G/2$ in this branch. \checkid{M4, P4, Y3}
+
+\begin{figure}[!tb]\centering\includegraphics[width=0.58\linewidth]{../figures/saddle.pdf}\caption{Stationary potential in the selected channel at $G=4E_0$ and $\xi=E_0/2$. The horizontal coordinate is a pair amplitude. \checkid{M4, P4, F}}\end{figure}
+\subsection{Cornwall--Jackiw--Tomboulis variation}
+Assumption. Use the Cornwall--Jackiw--Tomboulis (CJT) method [3], a Legendre transform with a source coupling two field points, so that a two-point Green function $\mathcal S$ is varied. A two-particle-irreducible diagram stays connected after cutting two internal lines. In this truncation keep the leading anomalous contraction of the separable attraction. Use a stationary imaginary-time state and one independent particle-hole block. The functional below has the sign of minus the thermodynamic potential. Drop field-independent constants by subtracting the normal state.
+
+For a free Grassmann Gaussian with inverse kernel $K_0=i\omega-\xi\sigma_3$ and bilocal source $J$, the logarithm is $\mathrm{Tr}\log(K_0+J)$. Its derivative is $(K_0+J)^{-1}=\mathcal S$ with reversed indices. Subtract $\mathrm{Tr}(J\mathcal S)$ and substitute $J=\mathcal S^{-1}-K_0$. The result is $-\mathrm{Tr}\log\mathcal S+\mathrm{Tr}(K_0\mathcal S-1)$. Here $\mathrm{Tr}$ includes $d\omega/(2\pi)$ and the matrix trace, with matching frequency cutoffs in differences. \checkid{M4, X3}
+
+Define $k_{ij}=\int\mathcal S_{ij}(\omega)\,d\omega/(2\pi)$ for the off-diagonal entries. The attraction contributes $+G k_{12}k_{21}$ in this sign convention. Indeed the independent pair sums give $N^2$ equal disconnected contractions, multiplied by $G/N$ and divided by $N$. Terms restricted to the same orbital have only $N$ choices. Varying $\mathcal S_{ji}$ gives \[\mathcal S^{-1}=K_0+G\begin{pmatrix}0&k_{12}\\k_{21}&0\end{pmatrix}.\] With real $x=G k_{12}=G k_{21}$, inversion gives $\mathcal S_{12}=x/(\omega^2+E_x^2)$. Integration yields $x=Gx/(2E_x)$. \checkid{M4, X3}
+
+The trace term at this stationary propagator supplies $-2x\kappa$ and the interaction restores $G\kappa^2$, with $\kappa=x/G$. Their sum is $-x^2/G$. After reversing the functional sign the logarithm and this term reproduce the stationary HS energy. This reasoning equates stationary values. The functionals have different arguments away from their stationary points. \checkid{M4, X3, W18}
+
+\subsection{Kohn--Sham construction and the kinetic term}
+Assumption. A Kohn--Sham (KS) construction [6,7] chooses a solvable auxiliary system to reproduce specified densities. Here use the occupation $n$ and the anomalous density $\kappa$, the expectation of removing a pair. Approximate the interaction energy per orbital by $-G|\kappa|^2$. This is a chosen density functional, without an exact exchange-correlation functional for the curved gauge theory.
+
+Use $|\Phi\rangle=\cos u|0\rangle+e^{i\phi}\sin u|\uparrow\downarrow\rangle$ on each orbital. Direct expectation gives $n=2\sin^2 u$, $\kappa=e^{i\phi}\sin u\cos u$. Thus $|\kappa|^2=n(2-n)/4$ in this pure state. The energy is $\xi n-Gn(2-n)/4$. Minimizing on $[0,2]$ gives $n_*=\max(0,1-2\xi/G)$. Before imposing the pure-state constraint, varying at fixed $n$ with respect to $\kappa^*$ gives the auxiliary off-diagonal potential $-G\kappa$. The real auxiliary matrix is the same $h$ as above. The stationary state is the product of these orbital states with a common phase. \checkid{M4, X3, W18}
+
+One can check the time derivative without guessing a scalar kinetic coefficient. For the above column, $i\langle\Phi|\dot\Phi\rangle=-n\dot\phi/2$ since the two terms proportional to $\dot u$ cancel. In the real-time variational action the Lagrangian per orbital is \[\mathcal L_{\rm red}=-n\dot\phi/2-\xi n+Gn(2-n)/4.\] In HS variables, replace the last term by $2x|\kappa|-x^2/G$ and eliminate the aligned $x$ by stationarity. In CJT the frequency term is $i\omega\mathcal S$ in the trace. The same real-time product state is an additional ansatz for dynamics in the CJT treatment. Its Berry term, the phase contribution to the time derivative of the state, comes from this ansatz. \checkid{M4, X3}
+
+Take $G>2\xi$ and $0<1-(2\xi+\dot\phi)/G<2$. In the interior, varying $n$ gives $n=1-(2\xi+\dot\phi)/G$. Substitute it back to get $-V_{\min}-n_*\dot\phi/2+\dot\phi^2/(4G)$. The phase has no static restoring potential in this ansatz. There is no position coordinate in the reduced model. A spatial stiffness, propagating Goldstone wave or amplitude mass cannot be inferred from this coefficient. \checkid{X3, M4}
+
+At the test point the stationary energy per orbital is $-9E_0/16$, $n_*=3/4$, $x_*=\sqrt{15}E_0/2$ and the positive quasiparticle energy is $2E_0$. The auxiliary particle-hole eigenvalues follow directly from the specified quadratic Hamiltonian. They do not give the exact finite-system excitation gap. The Gaussian identity, the free Legendre transform and the pure-state density relation are independent steps. The common pair energy approximation accounts for agreement of the three stationarity equations. \checkid{M4, P4, R5, M5, X3}
+
+NOT COMPUTED. The exact ground state of interacting quantum gravity, a continuum dark-sector gap, finite-density charge neutrality, the full frequency-dependent two-particle kernel and the spatial phase stiffness. A nonzero gauge-fixed pair expectation does not by itself establish a physical superfluid.
+
+\begin{thebibliography}{99}
+\bibitem{r1} E. A. Lord, General relativity from gauge invariance, Proc. Cambridge Philos. Soc. 69, 423--442 (1971).
+\bibitem{r2} P. L. Nash, Identities satisfied by the generators of the Dirac algebra, J. Math. Phys. 25, 204--209 (1984).
+\bibitem{r3} J. M. Cornwall, R. Jackiw and E. Tomboulis, Effective action for composite operators, Phys. Rev. D 10, 2428 (1974).
+\bibitem{r4} R. L. Stratonovich, Dokl. Akad. Nauk SSSR 115, 1097--1100 (1957).
+\bibitem{r5} J. Hubbard, Calculation of partition functions, Phys. Rev. Lett. 3, 77 (1959).
+\bibitem{r6} W. Kohn and L. J. Sham, Self-consistent equations including exchange and correlation effects, Phys. Rev. 140, A1133 (1965).
+\bibitem{r7} L. N. Oliveira, E. K. U. Gross and W. Kohn, Density-functional theory for superconductors, Phys. Rev. Lett. 60, 2430 (1988).
+\bibitem{r8} I. L. Shapiro, Covariant derivative of fermions and all that, Universe 8, 586 (2022).
+\end{thebibliography}
+\end{document}
