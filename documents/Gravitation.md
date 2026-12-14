@@ -7,6 +7,7 @@ PROJECT QuantumGravity
 - What is being compared
 - A connection functional
 - Coupling the dark spinor to gravity
+- D.13. Varying the spin connection independently
 
 ## What is being compared
 
@@ -54,7 +55,7 @@ Write Lord's spin derivative (4.13) as $\partial_\mu-K_\mu$. The connection requ
 
 $$K_\mu=(\partial_\mu S)S^{-1}-S\Omega_\mu S^{-1}.$$
 
- Consequently $(\partial_\mu-K_\mu)S\psi=S(\partial_\mu+\Omega_\mu)\psi$. For $S=1_4$ throughout the patch $K_\mu=-\Omega_\mu$. Equivalence of derivatives holds for all sections precisely when the multiplication terms agree in the same frame. It does not require an equation of motion. **[L13, L14, L30, L31, W4, G3]**
+ Consequently $(\partial_\mu-K_\mu)S\psi=S(\partial_\mu+\Omega_\mu)\psi$. For $S=1_4$ throughout the patch $K_\mu=-\Omega_\mu$. Equivalence of derivatives holds for all sections precisely when the multiplication terms agree in the same frame. It does not require an equation of motion. **[L13, L14, L30, L31, W4, G3, C9, R9]**
 
 For fixed gamma matrices, frame and affine connection the difference of two compatible spin matrices commutes with every gamma. Solving those linear equations gives $z1_4$ with complex $z$. Restriction to traceless spin lifts removes it. A separate internal connection must be fixed independently. Even on a flat patch, $S=\exp(x^1 J^{01}/2)$ has derivative $J^{01}/2$ at zero and leaves the metric unchanged. Thus a prescription for the matrix in every gauge needs frame or spin-basis information. **[X1, W16, L31]**
 
@@ -102,7 +103,27 @@ $$\begin{aligned}T^\Psi_{\mu\nu}={}&\tfrac i4\bar\Psi(Y_\mu\overleftrightarrow{\
 
 For a complex condensate field $\Phi$ with $\mathcal L_\Phi=(\mathcal D_\rho\Phi)^\dagger\mathcal D^\rho\Phi-V$, varying the explicit inverse metric selects the symmetric product of derivatives. Therefore $T^\Phi_{\mu\nu}=2\mathrm{Re}[(\mathcal D_\mu\Phi)^\dagger\mathcal D_\nu\Phi]-g_{\mu\nu}\mathcal L_\Phi$. Sum over independent components, tracing for a tensor. Allocate every interaction to one density only. An auxiliary field with no kinetic term contributes the potential part only at that stage. **[G4, X4]**
 
-Assumption. Use $G_{\mu\nu}=R_{\mu\nu}-g_{\mu\nu}R/2=\kappa_{\rm E}T^{\rm tot}_{\mu\nu}$. Include vector stress when vector backgrounds are populated. In the following backgrounds take the gauge field strengths to be zero and the total source to be homogeneous when specified. The spin geometry is torsion-free. Independent torsion and spin-current dynamics would require another action. A quantum graviton, a quantum of weak metric waves, is not assumed in these equations.
+Assumption. Use $G_{\mu\nu}=R_{\mu\nu}-g_{\mu\nu}R/2=\kappa_{\rm E}T^{\rm tot}_{\mu\nu}$. Include vector stress when vector backgrounds are populated. In the following backgrounds take the gauge field strengths to be zero and the total source to be homogeneous when specified. These backgrounds use torsion-free spin geometry. We also examine independent connection variation separately. A quantum graviton, a quantum of weak metric waves, is not assumed in these equations.
+
+For one canonically normalized vector component let $f_{\mu\nu}$ denote its antisymmetric field strength and $f^2=f_{\rho\sigma}f^{\rho\sigma}$. In the density $-f^2/4$, each of the two inverse metrics gives one copy of $f_{\mu\lambda} f_\nu{}^\lambda$ on variation. The volume derivative adds the metric term. Thus
+
+$$T^{\rm vec}_{\mu\nu}=-f_{\mu\lambda} f_\nu{}^\lambda+g_{\mu\nu} f^2/4.$$
+
+ Sum over the independent gauge components using the field strengths of the dark potentials, with their canonical couplings removed from the overall kinetic normalization. **[A4]**
+
+### From a spin curvature to a matter source
+
+Definition. Write $F_{\mu\nu}$ for the vector curvature, the commutator of coordinate covariant derivatives on a vector. Lord's covector convention is $R^{\rm L}_{\mu\nu\rho}{}^\sigma=-(F_{\mu\nu})^\sigma{}_\rho$. Lower its last index with $g$. On spinors the sum over all ordered frame pairs gives $R^{\rm L}_{\mu\nu AB}J^{AB}/4$ in the torsion-free connection.
+
+To see the coefficient, apply two spin derivatives in opposite orders. With $\partial-K$ the result is $\partial_\nu K_\mu-\partial_\mu K_\nu+[K_\mu,K_\nu]$. Substitution of $K=-\Omega$ gives the ordinary plus-connection curvature. The frame change conjugates $F$ by the coframe and its inverse. The commutator identity for $J^{AB}$ then lifts that conjugate to spin space with the same factor $1/4$ as the connection. A prefactor $1/2$ with that summation would double the curvature. **[L47, L48, Y2, W14]**
+
+Assumption. For Lord's equations (5.20)--(5.25) set $2R^{\rm L}/q$ equal to a trace-free tensor plus $q$ times the tensor below. The parameter $q$ is a nonzero real constant, $j_{\mu\nu}$ a symmetric source and $j=g^{\mu\nu}j_{\mu\nu}$. This is a dynamical identification. The representation change alone specifies transport.
+
+In slot order $\mu,\nu,\rho,\sigma$ the tensor is
+
+$$\begin{aligned}&g_{\mu\rho}j_{\nu\sigma}-g_{\nu\rho}j_{\mu\sigma}\\ &+g_{\nu\sigma}j_{\mu\rho}-g_{\mu\sigma}j_{\nu\rho}.\end{aligned}$$
+
+ Contract slots one and four. The coefficients of $j_{\nu\rho}$ sum to $1+1-4=-2$ and the other term gives $-g_{\nu\rho}j$. The same contraction on Lord's curvature gives minus our Ricci tensor. Thus $R_{\nu\rho}=q^2(j_{\nu\rho}+g_{\nu\rho}j/2)$ and $R=3q^2 j$. Subtraction of half the metric trace yields $G_{\nu\rho}=q^2(j_{\nu\rho}-g_{\nu\rho}j)$. Equating this to $\kappa_{\rm E}T_{\nu\rho}$ fixes the source normalization. **[L5S]**
 
 ### An expanding universe
 
@@ -110,7 +131,7 @@ For flat Friedmann--Lemaitre--Robertson--Walker geometry take $e=\mathrm{diag}(1
 
 $$i\gamma^0(\partial_t+3H_{\rm c}/2)+i\gamma^j\partial_j/a.$$
 
- The substitution $\Psi=a^{-3/2}\psi$ cancels the extra time term. **[G1, G4, X4, W7, W21]**
+ The substitution $\Psi=a^{-3/2}\psi$ cancels the extra time term. **[G1, G4, X4, W7, W21, C9, R9]**
 
 Contracting the curvature gives $R=-6(\dot H_{\rm c}+2H_{\rm c}^2)$ and $G_{00}=3H_{\rm c}^2$. With pressure $p$ and density $\rho$, the spatial equation is $2\dot H_{\rm c}+3H_{\rm c}^2=-\kappa_{\rm E}p$. The time equation is $3H_{\rm c}^2=\kappa_{\rm E}\rho$. A homogeneous real canonical amplitude $f$ has $\rho=\dot f^2/2+V$ and $p=\dot f^2/2-V$. Multiplying $\ddot f+3H_{\rm c}\dot f+V'(f)=0$ by $\dot f$ gives $\dot\rho+3H_{\rm c}(\rho+p)=0$. **[G1, G4, X4]**
 
@@ -122,7 +143,7 @@ Two sources normalized to the same expansion rate $2/(3t_0)$ at $t_0$. No cosmol
 
 ### A static check and a gravitational bound
 
-For $ds^2=N(x)^2dt^2-dx^2-dy^2-dz^2$, take $N>0$. The lapse $N$ converts coordinate time into clock time for a stationary observer. The entries $\Gamma^t{}_{tx}=N'/N$ and $\Gamma^x{}_{tt}=NN'$ give $\Omega_t=N'\gamma^0\gamma^1/2$. Thus the free operator is $i\gamma^0\partial_t/N+i\gamma^1(\partial_x+N'/2N)+i\gamma^2\partial_y+i\gamma^3\partial_z$. A wave $e^{-iE_{\rm coord}t}$ has local frequency $E_{\rm coord}/N$. **[G2, X4, W7, W21]**
+For $ds^2=N(x)^2dt^2-dx^2-dy^2-dz^2$, take $N>0$. The lapse $N$ converts coordinate time into clock time for a stationary observer. The entries $\Gamma^t{}_{tx}=N'/N$ and $\Gamma^x{}_{tt}=NN'$ give $\Omega_t=N'\gamma^0\gamma^1/2$. Thus the free operator is $i\gamma^0\partial_t/N+i\gamma^1(\partial_x+N'/2N)+i\gamma^2\partial_y+i\gamma^3\partial_z$. A wave $e^{-iE_{\rm coord}t}$ has local frequency $E_{\rm coord}/N$. **[G2, X4, W7, W21, C9, R9]**
 
 The scalar curvature is $2N''/N$ and the covariant Einstein matrix is $\mathrm{diag}(0,0,N''/N,N''/N)$. With $N=1+x/L$, $L>0$, the curvature vanishes and the spin connection persists. With $N=1+x^2/L^2$ the source requires transverse stresses $2/[\kappa_{\rm E}L^2N]$. This is a required source, without a claim that a particular condensate realizes it. **[G2, X4, W21]**
 
@@ -137,6 +158,42 @@ Take the normalized relative wave function $e^{-r/b}/\sqrt{\pi b^3}$ of trial si
 ![binding](../figures/binding.png)
 
 Relative energy at fixed mass under the assumed Newtonian interaction. The reference energy is the magnitude at the minimum. **[G5, F]**
+
+## D.13. Varying the spin connection independently
+
+Assumption. Compare two actions. In the first the connection is torsion-free throughout. In the second vary an independent metric-compatible connection in the same $-R/(2\kappa_{\rm E})$ action and symmetrized Dirac density. Keep the internal fields fixed in this variation. Use compactly supported variations and no curvature-squared terms. Treat the spin currents as classical sources for this elimination. This step concerns an auxiliary field, one fixed by an algebraic equation.
+
+Definition. Contorsion is the difference from the torsion-free connection. Write $Z_{ABC}=-Z_{ACB}$ for the shift in the lower frame connection along direction $A$, and $(Q_A)^B{}_C=\eta^{BD}Z_{ADC}$. The derivative-first torsion is $(Q_B)^A{}_C-(Q_C)^A{}_B$ with upper index $A$. Use the numerical permutation sign $\epsilon_{0123}=1$ with zero on repeated indices. Define
+
+$$\begin{aligned}s^D&=\tfrac16\sum_{A,B,C}\epsilon_{DABC}Z_{ABC},\\ j_5^A&=\bar\Psi\gamma^A\gamma^{\rm ch}_{\rm LL}\Psi .\end{aligned}$$
+
+ The axial current $j_5$ sums over dark labels. The permutation sign in these explicit component sums is an array of numbers in an oriented orthonormal frame.
+
+Expand the commutator of the torsion-free derivative plus $Q$. The linear part is $\nabla_A Q_B-\nabla_B Q_A$, where $\nabla$ now uses the torsion-free connection. On contraction the two traces agree by metric skewness. The scalar shift is
+
+$$\begin{aligned}\delta R={}&2\nabla_A(\eta^{BD}(Q_B)^A{}_D)\\&+\eta^{BD}[Q_A,Q_D]^A{}_B .\end{aligned}$$
+
+ The divergence integrates to a boundary term. The quadratic form in the $4\times6$ free components has rank 24. One can obtain its matrix by inserting the 24 unit arrays with $B<C$, completing each by skew symmetry, and taking the mixed second derivatives. **[T1, U1, U5]**
+
+The spin connection enters the symmetrized density through the anticommutator. The Clifford relation cancels every repeated index. For three different indices, reordering the gammas into the chirality product retains the permutation sign. In particular $i\gamma^1\gamma^2\gamma^3=\gamma^0\gamma^{\rm ch}_{\rm LL}$. Consequently
+
+$$\tfrac i8 Z_{ABC}\bar\Psi\{\gamma^A,J^{BC}\}\Psi=\tfrac32 s^A j_{5A}.$$
+
+ **[T2, U2]**
+
+Try $Z_{ABC}=(\kappa_{\rm E}/4)\sum_D\epsilon_{DABC}j_5^D$. Each choice of $D$ gives six equal terms in its dual, so $s^A=\kappa_{\rm E}j_5^A/4$. Substituting in the derivatives with respect to every independent $Z_{ABC}$ gives zero, including the components outside the totally antisymmetric part. Full rank ensures uniqueness. On this part the quadratic curvature is $6s^As_A$. Completing the square in $-3s^As_A/\kappa_{\rm E}+3s^A j_{5A}/2$ gives
+
+$$\delta\mathcal L_{\rm eff}=\frac{3\kappa_{\rm E}}{16}j_5^A j_{5A}.$$
+
+ **[T1, T2, U1, U3, C8, R8]**
+
+![torsion](../figures/torsion.png)
+
+Temporal slice of the auxiliary density with spatial components set to zero and $j_5^0$ held fixed and nonzero. The vertical axis measures an action density. Stationarity is the condition used in the elimination. **[T2, U3, A6]**
+
+For a massive positive-energy rest column $(\chi,\chi)^T/\sqrt2$ the temporal axial matrix projects to zero and the spatial matrices project to $\sigma_i$. In the Hamiltonian the minus from the spatial metric cancels the minus from the interaction density. Normal ordering removes the one-body contraction. The two orders of the remaining pair give $2(3\kappa_{\rm E}/16)\sum_i\sigma_i\otimes\sigma_i$ multiplying the contact distribution $\delta^3(\mathbf r)$. Here $\mathbf r$ is relative position. The spin sum equals $1_4-4|s_0\rangle\langle s_0|$, with $|s_0\rangle=(0,1,-1,0)^T/\sqrt2$. Its eigenvalues are $-3$ and $+1$, giving singlet coefficient $-9\kappa_{\rm E}/8$ and triplet coefficient $3\kappa_{\rm E}/8$. Only exchange-allowed states with spatial overlap sample a regulated contact. Setting $Z=0$ before variation gives zero additional density in the first action. **[T3, T4, U3, U4]**
+
+NOT COMPUTED. A many-body gap generated by this contact. It would require a specified regulator, density and quantum state. This comparison keeps the metric classical and separates the contact from ordinary Newtonian attraction.
 
 ## References
 

@@ -1,0 +1,5 @@
+# Prevent Git from treating generated scientific artifacts as line-oriented text.
+*.pdf binary
+*.png binary
+*.zip binary
+*.mx binary

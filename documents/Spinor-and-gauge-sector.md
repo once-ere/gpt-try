@@ -41,7 +41,7 @@ $$(a,b)(c,d)=(ac-\bar d b,\,da+b\bar c),$$
 
  where the bar negates quaternion units and leaves complex coefficients alone. The norm is $\mathcal N(a,b)=\det M_{\rm LL}(a)+\det M_{\rm LL}(b)$. Conjugation sends $(a,b)$ to $(\bar a,-b)$. For example $(e_1 e_2)e_4=e_7$, while $e_1(e_2 e_4)=-e_7$, where $e_{4+j}=e_j e_4$. **[O1, O2]**
 
-Here is a finite proof that unit norm gives a Moufang loop. Write $L(a,b,c,d)=(ab)(cd)-a((bc)d)$. The coefficient of two different outer arguments in the Moufang law is $L(a,b,c,d)+L(d,b,c,a)$. Evaluate on the eight basis units using the displayed multiplication. All $8^4$ sums vanish. Multilinearity extends this to arbitrary arguments. Setting $d=a$ gives the identity. For the symmetric dot product without complex conjugation, the same basis test gives $(ab)\cdot(cd)+(ad)\cdot(cb)=2(a\cdot c)(b\cdot d)$. Set $a=c,b=d$ to prove multiplicativity. Polarizing $\bar a(ac)=\mathcal N(a)c=(ca)\bar a$ likewise verifies both inverse laws. The gradient $2a$ of the norm in eight coordinates is nonzero on the unit surface, giving smooth local coordinates. **[O1]**
+Here is a finite proof that unit norm gives a Moufang loop. Write $L(a,b,c,d)=(ab)(cd)-a((bc)d)$. The coefficient of two different outer arguments in the Moufang law is $L(a,b,c,d)+L(d,b,c,a)$. Evaluate on the eight basis units using the displayed multiplication. All $8^4$ sums vanish. Multilinearity extends this to arbitrary arguments. Setting $d=a$ gives the identity. For the symmetric dot product without complex conjugation, the same basis test gives $(ab)\cdot(cd)+(ad)\cdot(cb)=2(a\cdot c)(b\cdot d)$. Set $a=c,b=d$ to prove multiplicativity. Polarizing $\bar a(ac)=\mathcal N(a)c=(ca)\bar a$ likewise verifies both inverse laws. The gradient $2a$ of the norm in eight coordinates is nonzero on the unit surface, giving smooth local coordinates. **[O1, C10, R11]**
 
 Take the unit bi-quaternions as subgroup. The map $(a,b)\mapsto(q a q^{-1},u b q^{-1})$ for unit $q,u$ preserves products. In the first slot the factors $\bar u u$ between $\bar d$ and $b$ cancel. In the second slot the middle $q^{-1}q$ cancels in each summand. Composition multiplies the two group elements on their respective sides. For $u=1,q=-1$, $b$ changes sign. Thus the complementary directions $e_4,e_5,e_6,e_7,ie_4,ie_5,ie_6,ie_7$ give the eight real spinor charges in this example. A charge here means a tangent direction. **[O1, O2]**
 
@@ -71,7 +71,7 @@ Write Lord's spin derivative (4.13) as $\partial_\mu-K_\mu$. The connection requ
 
 $$K_\mu=(\partial_\mu S)S^{-1}-S\Omega_\mu S^{-1}.$$
 
- Consequently $(\partial_\mu-K_\mu)S\psi=S(\partial_\mu+\Omega_\mu)\psi$. For $S=1_4$ throughout the patch $K_\mu=-\Omega_\mu$. Equivalence of derivatives holds for all sections precisely when the multiplication terms agree in the same frame. It does not require an equation of motion. **[L13, L14, L30, L31, W4, G3]**
+ Consequently $(\partial_\mu-K_\mu)S\psi=S(\partial_\mu+\Omega_\mu)\psi$. For $S=1_4$ throughout the patch $K_\mu=-\Omega_\mu$. Equivalence of derivatives holds for all sections precisely when the multiplication terms agree in the same frame. It does not require an equation of motion. **[L13, L14, L30, L31, W4, G3, C9, R9]**
 
 For fixed gamma matrices, frame and affine connection the difference of two compatible spin matrices commutes with every gamma. Solving those linear equations gives $z1_4$ with complex $z$. Restriction to traceless spin lifts removes it. A separate internal connection must be fixed independently. Even on a flat patch, $S=\exp(x^1 J^{01}/2)$ has derivative $J^{01}/2$ at zero and leaves the metric unchanged. Thus a prescription for the matrix in every gauge needs frame or spin-basis information. **[X1, W16, L31]**
 
@@ -89,7 +89,7 @@ Assumption. Quantize in an orthonormal mode basis. Destruction operators $c_\ell
 
 Assumption. The original trial for a single column is $V_{\rm trial}=\mu_{\rm ds}^2\Psi^\dagger\Psi+\lambda_{\rm ds}(\Psi^\dagger\Psi)^2$. Both coefficients are intended to be local metric scalars, with the quartic coefficient nonzero. Here $\Psi$ abbreviates the single dark spinor until the doublet revision.
 
-Under a boost of rapidity $\chi$ in direction three, a parameter measuring a hyperbolic rotation of time into space, $B=\mathrm{diag}(e^{\chi/2},e^{-\chi/2})$. At $\chi=\log4$, $S=\mathrm{diag}(1/2,2,2,1/2)$. Thus the coefficient of the first component in $\Psi^\dagger\Psi$ changes from one to $1/4$. But $S^\dagger\gamma^0 S=\gamma^0$, so $\bar\Psi\Psi$ with $\bar\Psi=\Psi^\dagger\gamma^0$ is a scalar. A density is meaningful in a chosen rest frame, for example via a unit timelike vector $u$ and $u_A\bar\Psi\gamma^A\Psi$. **[M1, W2]**
+Under a boost of rapidity $\chi$ in direction three, a parameter measuring a hyperbolic rotation of time into space, $B=\mathrm{diag}(e^{\chi/2},e^{-\chi/2})$. At $\chi=\log4$, $S=\mathrm{diag}(1/2,2,2,1/2)$. Thus the coefficient of the first component in $\Psi^\dagger\Psi$ changes from one to $1/4$. But $S^\dagger\gamma^0 S=\gamma^0$, so $\bar\Psi\Psi$ with $\bar\Psi=\Psi^\dagger\gamma^0$ is a scalar. A density is meaningful in a chosen rest frame, for example via a unit timelike vector $u$ and $u_A\bar\Psi\gamma^A\Psi$. **[M1, W2, R9]**
 
 ![boost](../figures/boost.png)
 
@@ -97,7 +97,7 @@ A boost acts differently on the indicated matrix entries of the density and scal
 
 Power counting tests local polynomial interactions around the free four-dimensional Dirac theory. A derivative has mass dimension one and a Lagrangian density has dimension four. Therefore $2[\Psi]+1=4$ and $[\Psi]=3/2$. The coefficient written $\mu_{\rm ds}^2$ would need dimension one. The quartic coefficient $\lambda_{\rm ds}$ has dimension $4-4(3/2)=-2$. Even the scalar replacement $(\bar\Psi\Psi)^2$ is dimension six. Neither metric-dependent scalar coefficients of the prescribed local kind nor adding independent polynomials changes these tests on the original monomials. Cancellation removes a monomial. Thus a nonzero renormalizable pure-fermion quartic of the specified type fails these assumptions. **[M1, X1]**
 
-An independent internal action on one Dirac column must commute with rotations and boosts. Partition any candidate into two by two blocks. Commuting with all rotation generators forces each block to be scalar since the three Pauli matrices span the traceless matrices. Boosts have opposite signs on the two blocks, forcing the off-diagonal scalars to zero. The remaining diagonal algebra is commutative. Three generators with the $SU(2)$ commutators in that algebra must all vanish. This excludes a nontrivial complex-linear commuting doublet on four total components. **[M1]**
+An independent internal action on one Dirac column must commute with rotations and boosts. Partition any candidate into two by two blocks. Commuting with all rotation generators forces each block to be scalar since the three Pauli matrices span the traceless matrices. Boosts have opposite signs on the two blocks, forcing the off-diagonal scalars to zero. The remaining diagonal algebra is commutative. Three generators with the $SU(2)$ commutators in that algebra must all vanish. This excludes a nontrivial complex-linear commuting doublet on four total components. **[M1, S5]**
 
 ### Revision 1. Local pairs in a doublet
 
@@ -138,6 +138,26 @@ $$(v^2+4w^2)\begin{pmatrix}g_{\rm d}^2/4&-g_{\rm d}b_{\rm d}/2\\-g_{\rm d}b_{\rm
 Tree vector masses for $g_{\rm d}=1$, $b_{\rm d}=1/2$ and fixed $v$. The dotted curve has zero mass. **[M3, X2, F]**
 
 NOT COMPUTED. A radiatively stable parameter region, a full spectrum including bound states, and a dynamical derivation of the chosen scalar sector from gravity. Gauge fields already occur before symmetry breaking. Requiring every gauge interaction to appear only afterward would change this construction.
+
+### A worked scalar spectrum
+
+Assumption. Measure masses in units of $v$, take $w=M_D=v$, $\lambda_H=\beta=1$, $g_{\rm d}=1$ and $b_{\rm d}=1/2$. Divide the scalar fields by $v$. Write $H=(a_1+i a_2,1+a_3+i a_4)^T/\sqrt2$. Set $D_{11}=(a_5+i a_6)/\sqrt2$, $D_{12}=D_{21}=(a_7+i a_8)/2$ and $D_{22}=(1+a_9+i a_{10})/\sqrt2$. Each $a_i$ is a real fluctuation. The off-diagonal entry occurs twice in the trace, explaining its different denominator.
+
+To find the Hessian, the matrix of second derivatives of $V_3/v^4$, keep the linear part of each expression being squared. The doublet square gives $a_3^2$. The determinant gives $(a_5^2+a_6^2)/4$. The alignment term gives
+
+$$\begin{aligned}&(a_5^2+a_6^2)/2\\ &+\tfrac12\sum_{i=1}^2(a_{6+i}-\sqrt2 a_i)^2\\ &+\tfrac12\sum_{i=3}^4(a_{6+i}-2a_i)^2 .\end{aligned}$$
+
+ For example the radial pair $(a_3,a_9)$ has matrix $\left(\begin{smallmatrix}6&-2\\-2&1\end{smallmatrix}\right)$. Its characteristic polynomial is $z^2-7z+2$. Diagonalizing all blocks gives three zeros and seven positive squared masses in units of $v^2$,
+
+$$3/2,\ 3/2,\ 3,\ 3,\ 5,\ (7\pm\sqrt{41})/2 .$$
+
+ **[A3, V3, R12]**
+
+The vector squared masses in the same units are $0,3/4,3/4,5/2$. The three broken generator directions are tangent to the vacuum orbit. Invariance makes them null scalar directions at a stationary point and the three-dimensional kernel accounts for all of them. The lighter radial mass is $v\sqrt{(7-\sqrt{41})/2}$. It measures an amplitude fluctuation mixed between the two elementary scalar fields. **[V3, C11, R12, M3]**
+
+![scalar](../figures/scalar.png)
+
+Eigenvalues of the canonical scalar Hessian ordered by size. Open circles label gauge directions at the chosen minimum. **[A3, A6, V3]**
 
 ## References
 

@@ -45,7 +45,7 @@ Metric compatibility says $\partial_\mu g_{\nu\rho}=\Gamma^\lambda{}_{\mu\nu}g_{
 
 Anticommuting one gamma through two gives $[J^{AB},\gamma^C]=2(\eta^{BC}\gamma^A-\eta^{AC}\gamma^B)$. Thus $[\Omega_\mu,\gamma^C]=-\omega_\mu{}^C{}_B\gamma^B$. Substitution of the frame derivative now gives \[\partial_\mu Y^\nu+[\Omega_\mu,Y^\nu]+\Gamma^\nu{}_{\mu\rho}Y^\rho=0.\] This compatibility is the reason for the factor $1/4$. \checkid{G1, G2, L19, W5, W6}
 
-Write Lord's spin derivative (4.13) as $\partial_\mu-K_\mu$. The connection required by covariance in this sign convention is obtained by applying $S(\partial_\mu+\Omega_\mu)S^{-1}$ to an arbitrary column. The product rule gives \[K_\mu=(\partial_\mu S)S^{-1}-S\Omega_\mu S^{-1}.\] Consequently $(\partial_\mu-K_\mu)S\psi=S(\partial_\mu+\Omega_\mu)\psi$. For $S=1_4$ throughout the patch $K_\mu=-\Omega_\mu$. Equivalence of derivatives holds for all sections precisely when the multiplication terms agree in the same frame. It does not require an equation of motion. \checkid{L13, L14, L30, L31, W4, G3}
+Write Lord's spin derivative (4.13) as $\partial_\mu-K_\mu$. The connection required by covariance in this sign convention is obtained by applying $S(\partial_\mu+\Omega_\mu)S^{-1}$ to an arbitrary column. The product rule gives \[K_\mu=(\partial_\mu S)S^{-1}-S\Omega_\mu S^{-1}.\] Consequently $(\partial_\mu-K_\mu)S\psi=S(\partial_\mu+\Omega_\mu)\psi$. For $S=1_4$ throughout the patch $K_\mu=-\Omega_\mu$. Equivalence of derivatives holds for all sections precisely when the multiplication terms agree in the same frame. It does not require an equation of motion. \checkid{L13, L14, L30, L31, W4, G3, C9, R9}
 
 For fixed gamma matrices, frame and affine connection the difference of two compatible spin matrices commutes with every gamma. Solving those linear equations gives $z1_4$ with complex $z$. Restriction to traceless spin lifts removes it. A separate internal connection must be fixed independently. Even on a flat patch, $S=\exp(x^1 J^{01}/2)$ has derivative $J^{01}/2$ at zero and leaves the metric unchanged. Thus a prescription for the matrix in every gauge needs frame or spin-basis information. \checkid{X1, W16, L31}
 
@@ -66,6 +66,12 @@ Definition. In the reduced model $N,N_f,\mathcal B,c_{js},\mathcal K$ denote orb
 
 Definition. In the background examples $a,H_{\rm c},\rho,p,f$ are scale factor, expansion rate, density, pressure and homogeneous real amplitude. $N(x),L,E_{\rm coord}$ denote lapse, length scale and coordinate energy. In the two-body example $m,r,b,b_*,E_*$ denote mass, separation, trial size, minimizing size and minimum energy. Bracketed codes identify algebra tests. L follows Lord's Section 4 numbering. M, O, X and Y cover matter, loops and additional algebra. G marks geometry, F figures and W, C, P and R independent implementations.
 
+Definition. In the curvature source $F_{\mu\nu}$ acts on spacetime vectors, $R^{\rm L}$ uses Lord's covector sign, $q$ normalizes the curvature, and $j_{\mu\nu},j$ denote the auxiliary symmetric source and its trace. Lowercase $f_{\mu\nu}$ is a canonical gauge field strength. $\mathfrak D$ and $\Box_{\mathcal D}$ are the Dirac operator and the covariant wave operator. In the independent-connection variation $Z_{ABC},Q_A,s^A,\epsilon_{DABC},j_5^A$ are contorsion components, the associated matrices, the axial dual, numerical permutation sign and axial current. The spin singlet is $|s_0\rangle$ and $\delta^3$ is the spatial contact distribution.
+
+Definition. The variables $a_1,\ldots,a_{10}$ label real scalar perturbations in doublet, upper tensor, off-diagonal and lower tensor order. In the projected source problem $j_{\rm p},l,r,d_k,t_k$ are the nonnegative source strength, active count, spin reduction index and diagonal and adjacent entries. $z_0,z_1$ are the lowest two energies in units of $E_0$ and $v_0,v_1$ their unnormalized columns. The letter $h$ in computational output is $j_{\rm p}/E_0$.
+
+Definition. In the spatial model $\mathbf r,\mathbf s,a_{\rm lat},M$ are cell labels, spacing and side count. $G_0,J_{\rm p},G_*$ are the local attraction, bond transfer strength and effective uniform attraction. The pair expectation $\zeta$ has magnitude $f_{\rm p}$ and phase $\phi$. A bond twist $q_{\rm b}$ has stiffness $\rho_{\rm b}$. $\mathbf k,\ell,K_n,\delta n,\omega$ are wave vector, lattice difference eigenvalue, density curvature, occupation variation and mode frequency. Codes A and S cover source and spatial checks, T and U cover torsion, V covers the compiled Wolfram calculation, N covers numerical agreement and D covers the scalar and finite projections.
+
 \section{Inputs and conventions}
 Record date 13 December 2026, Pacific time. The requested local context is version 1.0 dated 29 November 2026. Its SHA-256 starts with 4126ae868a40d438. The governing rules have digest prefix 5f56ad1a733de4a7. The input by Eric A. Lord, Proceedings of the Cambridge Philosophical Society 69, 423--442 (1971), was checked against this exact SHA-256. Concatenate the two lines.
 
@@ -78,6 +84,13 @@ All twenty scanned pages were inspected, with enlarged review of the connection 
 \section{How to reproduce the calculations}
 Start at the root of the clean checkout of https://github.com/once-ere/gpt-try.git on Windows in PowerShell. Use Python 3.14.5, SymPy 1.14.0, NumPy 2.4.6 and Matplotlib 3.11.0. Run with assertions enabled. Each program exits on a failed assertion. The following algebraic checks require neither an evolution solver nor a downloaded physics dataset.
 
+For a single command to repeat Python and both Maple calculations, use the following invocation. It also builds the equation index from the completed calculation groups and checks that every number from (4.1) to (4.51), plus (4.7a), occurs. An index entry identifies a test group. It is not an independent proof.
+
+\begin{verbatim}
+python code/checks/reproduce.py
+\end{verbatim}
+To run each mathematical program in isolation use the commands below.
+
 \begin{verbatim}
 python code/checks/model.py
 python code/checks/lord.py
@@ -88,22 +101,43 @@ python code/checks/extensions.py
 python code/checks/witness.py
 python code/checks/matching.py
 python code/checks/figures.py
+python code/checks/torsion.py
+python code/checks/response.py
 \end{verbatim}
 M1 to M5 cover the representation, pair symmetry, mass matrix, stationary model and full fermion spectrum. L numbers refer to Lord's Section 4. L5S covers source contraction and scaling. G1 to G5 cover geometry, stress variation and binding. O1 to O3 cover loops, the intertwiner and matter algebra. X1 to X4 add metric, gauge and phase checks. Y1 to Y3 give small curvature witnesses and additional algebra. D1 to D3 and P5 test the heavy scalar reduction, finite ensemble and radial variation. F generates the figures. Numeric torsion witnesses use the NumPy default generator with seed 1971 and integer matrices. The small witnesses use exact matrices.
 
-CMake 4.1.2 with the Visual Studio 2022 C toolchain and Windows SDK produced the C executable. Rust 1.91.1 with Cargo uses a separate workspace and a locked dependency-free manifest. The empty workspace section isolates the crate from an invalid ancestor manifest. C2 and C5 enumerate exchange parities and allowed angular momenta. R5 constructs occupation rows and bounds their lowest energy.
+Use CMake 4.1.2, the Visual Studio 2022 x64 C toolchain, Windows SDK and Rust 1.91.1 with Cargo. The dependency-free crate has an isolated workspace. The following driver checks registered documents before building. The all target compiles the C programs in Release mode, runs CTest, builds and tests locked offline Rust, executes the Rust release, runs the independent Wolfram checks, builds the notebook and native image, then reloads that image in a fresh kernel. It compares two full 256-state spectra. An unsuccessful command stops the build. Individual targets are c, rust and wolfram. Only all assembles the ZIP under code/build.
 
 \begin{verbatim}
-cmake -S code/checks/c -B code/build/native -G "Visual Studio 17 2022" -A x64
-cmake --build code/build/native --config Release
-& code/build/native/Release/pair_checks.exe
-cargo run --locked --offline --manifest-path code/checks/rust/Cargo.toml
+python code/native.py all
 \end{verbatim}
+Equivalent CMake and Cargo commands for the separate executable targets follow. The CMake generator is for the installed Windows toolchain. Run all commands from the project root.
+
+\begin{verbatim}
+$gen = 'Visual Studio 17 2022'
+$out = 'code/build/c-release'
+cmake -S code/c -B $out -G $gen -A x64
+cmake --build $out --config Release
+ctest --test-dir $out -C Release --verbose
+$manifest = 'code/rust/Cargo.toml'
+cargo build --release --offline --locked --manifest-path $manifest
+cargo test --release --offline --locked --manifest-path $manifest
+& code/rust/target/release/dark-pair-check.exe
+\end{verbatim}
+C2 and C5 test exchange and the finite benchmark. R5 checks the lowest energy by occupation rows. C6 and R6 generate all levels. C7 and R7 compare stationary calculations and C8 and R8 test directional derivatives of the contorsion action. C9 and R9 use Clifford blades and Dirac matrices. R10 tests spin-two minors modulo 101. C10 and R11 test loop identities. C11 and R12 check mass and stiffness examples.
+
+T1 through T4 and U1 through U5 test the independent connection, axial source and rest projection. A1 through A7 test the frozen pair source, scalar and gauge variations, lattice motion and four figures. S1 through S6 include bond derivatives, the single-column commutant and finite eigenvectors. V1 through V4 cover exact sector spectra, stationary values, mass matrices and native reload. N1 compares all sorted eigenvalues including multiplicity with absolute tolerance 0.0000000001 in the chosen energy unit.
+
 The installed Wolfram 15.0.1 kernel ran W1 through W22. These include an independent chiral rank comparison, trace and curvature tests. Maple 2025 checked exact derivatives and exchange symmetry in P2 and P4. The owner authorized Windows applications and the batch engine. No ordinary differential equation integrator is used.
 
 \begin{verbatim}
 $ws = 'C:\Program Files\Wolfram Research\WolframScript'
-& "$ws\wolframscript.exe" -file code/checks/independent.wls
+$app = "$ws\wolframscript.exe"
+& $app -file code/wolfram/independent.wls
+& $app -file code/wolfram/extension.wls
+& $app -file code/wolfram/spatial.wls
+& $app -file code/wolfram/build.wls
+& $app -file code/wolfram/verify.wls
 $mp = 'C:\Program Files\Maple 2025\bin.X86_64_WINDOWS'
 & "$mp\cmaple.exe" -q code/checks/pair.mpl
 & "$mp\cmaple.exe" -q code/checks/matching.mpl
@@ -131,19 +165,26 @@ python code/verify.py
 \end{verbatim}
 The verification covers the printed records and their check references. The compiler does not try to prove natural-language statements. Program output and tested parameter choices delimit the conclusions. The author's affiliation is a placeholder. Submission is reserved to the author.
 
-\section{Decision record and remaining work}
+\section{Decisions and scope of the calculations}
 For the proposed single Dirac field, a boost of rapidity $\log 4$ scales the first density coefficient to $1/4$. The local four-fermion operator has dimension six. The commuting complex-linear endomorphisms of one Dirac representation are scalar on each chirality. Treat the two right-handed columns from the loop as representation data. Adding an independent left-handed doublet and quantizing are new hypotheses. \checkid{M1, W2, O2}
 
 A symmetric tensor of dark weight two admits a lower-component vacuum with a residual sign in addition to the continuous circle. A scalar doublet of weight one aligned in that component removes the sign. The residual operator on the two dark labels is $\mathrm{diag}(1,0)$. These are weights of the dark group only. \checkid{M2, M3, X2, W3, W12}
 
-The reduced grand Hamiltonian is $\xi N_f-(G/4)\mathcal B^\dagger\mathcal B$, with particle count $N_f$ and $\mathcal B$ the sum of spin-pair annihilators on four orbitals. At $\xi=E_0/2$, $G=4E_0$ in energy units $E_0$, its ground and first excited energies are $-4E_0,-3E_0$. Holding four particles fixed gives gap $4E_0$. The shared stationary approximation gives a quasiparticle cost $2E_0$. A dynamical matching calculation to the dark scalar theory remains open. \checkid{M4, M5, X3, R5}
+The reduced grand Hamiltonian is $\xi N_f-(G/4)\mathcal B^\dagger\mathcal B$, with particle count $N_f$ and $\mathcal B$ the sum of spin-pair annihilators on four orbitals. At $\xi=E_0/2$, $G=4E_0$ in energy units $E_0$, its ground and first excited energies are $-4E_0,-3E_0$. Holding four particles fixed gives gap $4E_0$. The shared stationary approximation gives a quasiparticle cost $2E_0$. A heavy scalar gives a conditional tree projection. Its aligned vacuum induces a pair source. Matching the fully fluctuating theory remains open. \checkid{M4, M5, X3, R5, D1, P5, A2}
 
 The homogeneous solution tests the spin dilution term $3\dot a/(2a)$ for scale factor $a(t)$. The static test uses a position-dependent clock rate. The gravitational binding estimate concerns two Newtonian particles. Neither a cosmological abundance nor a many-body gap from gravity was calculated. \checkid{G1, G2, G4, G5}
 
 The objective is an equivalence of spin derivatives, followed by a test of the original dark-spinor potential and revisions. The source paper was inspected on twenty pages. The owner's Windows equivalents and a process-by-process and review-stage time limit of 360 seconds were authorized. A MATLAB license error prevented script execution on both authorized launches. A separate reader examined documents against the ledger, without program or reasoning access.
 
-The exact text of the referenced Parts C.4, D.13, E.10 and F had not been supplied at the time of this record. The explicit instructions governed the checks. Reconcile those parts when received. No earlier project's conclusions about the printed equations were imported. No independent definition of cg or ncg was provided. The internal quotient used here assumes the commuting action. The author chose bibliographic credit for published sources used.
+The owner directed the reconstruction of the referenced sections from the task description. No earlier project's conclusions about the printed equations were imported. An independent definition of cg or ncg was unavailable. The internal quotient assumes the commuting action.
 
-The article is a research draft. No transfer to a journal has been made. Original scientific priority, author approval, completeness against the missing parts and journal readiness are unverified. The source scan remains outside the repository.
+The author retains control of the affiliation and publication decision. The source scan stays private. No claim of priority or journal approval is made.
+
+\section{E.10. Decisions for reproducing the analysis}
+The owner requested completion of the referenced sections from the supplied requirements. The labels C.4, D.13, E.10 and F here designate original reconstructions. C.4 uses Lord's printed numbers, including the additional item (4.7a). D.13 changes the variational problem explicitly. E.10 preserves the convention choices and corrections. F describes the calculations and limits of reproduction. The scope does not attribute additional text to the owner.
+
+Preserve the ordinary Dirac trace, the ordered sum over both placements of a skew pair, the active vector action and the derivative-last convention when interpreting Lord's formulas. The clauses concerning the spin representation apply to the normalized spin subgroup. The full group of changes of a matrix basis is a separate object. Only the explicitly declared direct-product action is used for the new internal group.
+
+The four-component trial, the enlarged doublet, the symmetric scalar, the aligned doublet and tensor, the frozen pair source and the global lattice model have different assumptions. Keep the background, charge content, particle-number constraint and choice of connection with each result. A source-free finite gap is not a measurement of a cosmological medium. The owner chose bibliographic credit for published sources used. No journal login or submission has taken place.
 
 \end{document}

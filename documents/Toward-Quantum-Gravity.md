@@ -12,13 +12,16 @@ PROJECT QuantumGravity
 - Where the eight directions enter
 - The dark spinor and its interactions
 - Coupling the dark spinor to gravity
+- Varying the spin connection independently
 - One pairing problem, three descriptions
+- What changes when the scalar supplies a pair source?
+- A spin-zero phase with spatial dynamics
 - What the construction establishes
 - Data availability
 - Definitions
 - Symbols
 
-We ask when a local change of spinor representation gives the same derivative as spin transport in Einstein gravity. For torsion-free, metric-compatible transport, a tetrad and a spin basis fix the traceless spin connection. Independent internal couplings remain free. First derivatives of the metric alone cannot select it in every basis. Applied to a proposed dark fermion, a field with only gravitational and dark interactions, this criterion separates spin transport from the choice of a potential. A single four-component Dirac field cannot carry a commuting complex-linear $SU(2)$ doublet action, and its local four-fermion operator has mass dimension six. We construct a revised scalar sector, identify its surviving dark circle and compare three treatments of an attractive pair channel. For $\xi=E_0/2$ and $G=4E_0$, in units of $E_0$, the four-orbital gap is one across number sectors and four at fixed half filling. The auxiliary quasiparticle costs two. **[M1, M3, M4, M5, L31, G3, X1, X3]**
+We ask when a local change of spinor representation gives the same derivative as spin transport in Einstein gravity. For torsion-free, metric-compatible transport, a tetrad and a spin basis fix the traceless spin connection. Independent internal couplings remain free. First derivatives of the metric alone cannot select it in every basis. Applied to a proposed dark fermion, a field with only gravitational and dark interactions, this criterion separates spin transport from the choice of a potential. A single four-component Dirac field cannot carry a commuting complex-linear $SU(2)$ doublet action, and its local four-fermion operator has mass dimension six. We construct a revised scalar sector, identify its surviving dark circle and compare three treatments of an attractive pair channel. For $\xi=E_0/2$ and $G=4E_0$, in units of $E_0$, the four-orbital gap is one across number sectors and four at fixed half filling. The auxiliary quasiparticle costs two. Retaining a pair source of half an energy unit raises the unrestricted gap to 2.06951. A separate global model with pair transfer between cells has a gapless phase mode in a variational treatment. **[M1, S5, M3, M4, M5, L31, G3, X1, X3, A1, A5, S4]**
 
 ## Which data determine a spinor derivative?
 
@@ -72,7 +75,7 @@ Write Lord's spin derivative (4.13) as $\partial_\mu-K_\mu$. The connection requ
 
 $$K_\mu=(\partial_\mu S)S^{-1}-S\Omega_\mu S^{-1}.$$
 
- Consequently $(\partial_\mu-K_\mu)S\psi=S(\partial_\mu+\Omega_\mu)\psi$. For $S=1_4$ throughout the patch $K_\mu=-\Omega_\mu$. Equivalence of derivatives holds for all sections precisely when the multiplication terms agree in the same frame. It does not require an equation of motion. **[L13, L14, L30, L31, W4, G3]**
+ Consequently $(\partial_\mu-K_\mu)S\psi=S(\partial_\mu+\Omega_\mu)\psi$. For $S=1_4$ throughout the patch $K_\mu=-\Omega_\mu$. Equivalence of derivatives holds for all sections precisely when the multiplication terms agree in the same frame. It does not require an equation of motion. **[L13, L14, L30, L31, W4, G3, C9, R9]**
 
 For fixed gamma matrices, frame and affine connection the difference of two compatible spin matrices commutes with every gamma. Solving those linear equations gives $z1_4$ with complex $z$. Restriction to traceless spin lifts removes it. A separate internal connection must be fixed independently. Even on a flat patch, $S=\exp(x^1 J^{01}/2)$ has derivative $J^{01}/2$ at zero and leaves the metric unchanged. Thus a prescription for the matrix in every gauge needs frame or spin-basis information. **[X1, W16, L31]**
 
@@ -88,7 +91,7 @@ $$(a,b)(c,d)=(ac-\bar d b,\,da+b\bar c),$$
 
  where the bar negates quaternion units and leaves complex coefficients alone. The norm is $\mathcal N(a,b)=\det M_{\rm LL}(a)+\det M_{\rm LL}(b)$. Conjugation sends $(a,b)$ to $(\bar a,-b)$. For example $(e_1 e_2)e_4=e_7$, while $e_1(e_2 e_4)=-e_7$, where $e_{4+j}=e_j e_4$. **[O1, O2]**
 
-Here is a finite proof that unit norm gives a Moufang loop. Write $L(a,b,c,d)=(ab)(cd)-a((bc)d)$. The coefficient of two different outer arguments in the Moufang law is $L(a,b,c,d)+L(d,b,c,a)$. Evaluate on the eight basis units using the displayed multiplication. All $8^4$ sums vanish. Multilinearity extends this to arbitrary arguments. Setting $d=a$ gives the identity. For the symmetric dot product without complex conjugation, the same basis test gives $(ab)\cdot(cd)+(ad)\cdot(cb)=2(a\cdot c)(b\cdot d)$. Set $a=c,b=d$ to prove multiplicativity. Polarizing $\bar a(ac)=\mathcal N(a)c=(ca)\bar a$ likewise verifies both inverse laws. The gradient $2a$ of the norm in eight coordinates is nonzero on the unit surface, giving smooth local coordinates. **[O1]**
+Here is a finite proof that unit norm gives a Moufang loop. Write $L(a,b,c,d)=(ab)(cd)-a((bc)d)$. The coefficient of two different outer arguments in the Moufang law is $L(a,b,c,d)+L(d,b,c,a)$. Evaluate on the eight basis units using the displayed multiplication. All $8^4$ sums vanish. Multilinearity extends this to arbitrary arguments. Setting $d=a$ gives the identity. For the symmetric dot product without complex conjugation, the same basis test gives $(ab)\cdot(cd)+(ad)\cdot(cb)=2(a\cdot c)(b\cdot d)$. Set $a=c,b=d$ to prove multiplicativity. Polarizing $\bar a(ac)=\mathcal N(a)c=(ca)\bar a$ likewise verifies both inverse laws. The gradient $2a$ of the norm in eight coordinates is nonzero on the unit surface, giving smooth local coordinates. **[O1, C10, R11]**
 
 Take the unit bi-quaternions as subgroup. The map $(a,b)\mapsto(q a q^{-1},u b q^{-1})$ for unit $q,u$ preserves products. In the first slot the factors $\bar u u$ between $\bar d$ and $b$ cancel. In the second slot the middle $q^{-1}q$ cancels in each summand. Composition multiplies the two group elements on their respective sides. For $u=1,q=-1$, $b$ changes sign. Thus the complementary directions $e_4,e_5,e_6,e_7,ie_4,ie_5,ie_6,ie_7$ give the eight real spinor charges in this example. A charge here means a tangent direction. **[O1, O2]**
 
@@ -106,7 +109,7 @@ Assumption. Quantize in an orthonormal mode basis. Destruction operators $c_\ell
 
 Assumption. The original trial for a single column is $V_{\rm trial}=\mu_{\rm ds}^2\Psi^\dagger\Psi+\lambda_{\rm ds}(\Psi^\dagger\Psi)^2$. Both coefficients are intended to be local metric scalars, with the quartic coefficient nonzero. Here $\Psi$ abbreviates the single dark spinor until the doublet revision.
 
-Under a boost of rapidity $\chi$ in direction three, a parameter measuring a hyperbolic rotation of time into space, $B=\mathrm{diag}(e^{\chi/2},e^{-\chi/2})$. At $\chi=\log4$, $S=\mathrm{diag}(1/2,2,2,1/2)$. Thus the coefficient of the first component in $\Psi^\dagger\Psi$ changes from one to $1/4$. But $S^\dagger\gamma^0 S=\gamma^0$, so $\bar\Psi\Psi$ with $\bar\Psi=\Psi^\dagger\gamma^0$ is a scalar. A density is meaningful in a chosen rest frame, for example via a unit timelike vector $u$ and $u_A\bar\Psi\gamma^A\Psi$. **[M1, W2]**
+Under a boost of rapidity $\chi$ in direction three, a parameter measuring a hyperbolic rotation of time into space, $B=\mathrm{diag}(e^{\chi/2},e^{-\chi/2})$. At $\chi=\log4$, $S=\mathrm{diag}(1/2,2,2,1/2)$. Thus the coefficient of the first component in $\Psi^\dagger\Psi$ changes from one to $1/4$. But $S^\dagger\gamma^0 S=\gamma^0$, so $\bar\Psi\Psi$ with $\bar\Psi=\Psi^\dagger\gamma^0$ is a scalar. A density is meaningful in a chosen rest frame, for example via a unit timelike vector $u$ and $u_A\bar\Psi\gamma^A\Psi$. **[M1, W2, R9]**
 
 ![boost](../figures/boost.png)
 
@@ -114,7 +117,7 @@ A boost acts differently on the indicated matrix entries of the density and scal
 
 Power counting tests local polynomial interactions around the free four-dimensional Dirac theory. A derivative has mass dimension one and a Lagrangian density has dimension four. Therefore $2[\Psi]+1=4$ and $[\Psi]=3/2$. The coefficient written $\mu_{\rm ds}^2$ would need dimension one. The quartic coefficient $\lambda_{\rm ds}$ has dimension $4-4(3/2)=-2$. Even the scalar replacement $(\bar\Psi\Psi)^2$ is dimension six. Neither metric-dependent scalar coefficients of the prescribed local kind nor adding independent polynomials changes these tests on the original monomials. Cancellation removes a monomial. Thus a nonzero renormalizable pure-fermion quartic of the specified type fails these assumptions. **[M1, X1]**
 
-An independent internal action on one Dirac column must commute with rotations and boosts. Partition any candidate into two by two blocks. Commuting with all rotation generators forces each block to be scalar since the three Pauli matrices span the traceless matrices. Boosts have opposite signs on the two blocks, forcing the off-diagonal scalars to zero. The remaining diagonal algebra is commutative. Three generators with the $SU(2)$ commutators in that algebra must all vanish. This excludes a nontrivial complex-linear commuting doublet on four total components. **[M1]**
+An independent internal action on one Dirac column must commute with rotations and boosts. Partition any candidate into two by two blocks. Commuting with all rotation generators forces each block to be scalar since the three Pauli matrices span the traceless matrices. Boosts have opposite signs on the two blocks, forcing the off-diagonal scalars to zero. The remaining diagonal algebra is commutative. Three generators with the $SU(2)$ commutators in that algebra must all vanish. This excludes a nontrivial complex-linear commuting doublet on four total components. **[M1, S5]**
 
 ### Revision 1. Local pairs in a doublet
 
@@ -155,6 +158,26 @@ $$(v^2+4w^2)\begin{pmatrix}g_{\rm d}^2/4&-g_{\rm d}b_{\rm d}/2\\-g_{\rm d}b_{\rm
 Tree vector masses for $g_{\rm d}=1$, $b_{\rm d}=1/2$ and fixed $v$. The dotted curve has zero mass. **[M3, X2, F]**
 
 NOT COMPUTED. A radiatively stable parameter region, a full spectrum including bound states, and a dynamical derivation of the chosen scalar sector from gravity. Gauge fields already occur before symmetry breaking. Requiring every gauge interaction to appear only afterward would change this construction.
+
+### A worked scalar spectrum
+
+Assumption. Measure masses in units of $v$, take $w=M_D=v$, $\lambda_H=\beta=1$, $g_{\rm d}=1$ and $b_{\rm d}=1/2$. Divide the scalar fields by $v$. Write $H=(a_1+i a_2,1+a_3+i a_4)^T/\sqrt2$. Set $D_{11}=(a_5+i a_6)/\sqrt2$, $D_{12}=D_{21}=(a_7+i a_8)/2$ and $D_{22}=(1+a_9+i a_{10})/\sqrt2$. Each $a_i$ is a real fluctuation. The off-diagonal entry occurs twice in the trace, explaining its different denominator.
+
+To find the Hessian, the matrix of second derivatives of $V_3/v^4$, keep the linear part of each expression being squared. The doublet square gives $a_3^2$. The determinant gives $(a_5^2+a_6^2)/4$. The alignment term gives
+
+$$\begin{aligned}&(a_5^2+a_6^2)/2\\ &+\tfrac12\sum_{i=1}^2(a_{6+i}-\sqrt2 a_i)^2\\ &+\tfrac12\sum_{i=3}^4(a_{6+i}-2a_i)^2 .\end{aligned}$$
+
+ For example the radial pair $(a_3,a_9)$ has matrix $\left(\begin{smallmatrix}6&-2\\-2&1\end{smallmatrix}\right)$. Its characteristic polynomial is $z^2-7z+2$. Diagonalizing all blocks gives three zeros and seven positive squared masses in units of $v^2$,
+
+$$3/2,\ 3/2,\ 3,\ 3,\ 5,\ (7\pm\sqrt{41})/2 .$$
+
+ **[A3, V3, R12]**
+
+The vector squared masses in the same units are $0,3/4,3/4,5/2$. The three broken generator directions are tangent to the vacuum orbit. Invariance makes them null scalar directions at a stationary point and the three-dimensional kernel accounts for all of them. The lighter radial mass is $v\sqrt{(7-\sqrt{41})/2}$. It measures an amplitude fluctuation mixed between the two elementary scalar fields. **[V3, C11, R12, M3]**
+
+![scalar](../figures/scalar.png)
+
+Eigenvalues of the canonical scalar Hessian ordered by size. Open circles label gauge directions at the chosen minimum. **[A3, A6, V3]**
 
 ## Coupling the dark spinor to gravity
 
@@ -198,7 +221,27 @@ $$\begin{aligned}T^\Psi_{\mu\nu}={}&\tfrac i4\bar\Psi(Y_\mu\overleftrightarrow{\
 
 For a complex condensate field $\Phi$ with $\mathcal L_\Phi=(\mathcal D_\rho\Phi)^\dagger\mathcal D^\rho\Phi-V$, varying the explicit inverse metric selects the symmetric product of derivatives. Therefore $T^\Phi_{\mu\nu}=2\mathrm{Re}[(\mathcal D_\mu\Phi)^\dagger\mathcal D_\nu\Phi]-g_{\mu\nu}\mathcal L_\Phi$. Sum over independent components, tracing for a tensor. Allocate every interaction to one density only. An auxiliary field with no kinetic term contributes the potential part only at that stage. **[G4, X4]**
 
-Assumption. Use $G_{\mu\nu}=R_{\mu\nu}-g_{\mu\nu}R/2=\kappa_{\rm E}T^{\rm tot}_{\mu\nu}$. Include vector stress when vector backgrounds are populated. In the following backgrounds take the gauge field strengths to be zero and the total source to be homogeneous when specified. The spin geometry is torsion-free. Independent torsion and spin-current dynamics would require another action. A quantum graviton, a quantum of weak metric waves, is not assumed in these equations.
+Assumption. Use $G_{\mu\nu}=R_{\mu\nu}-g_{\mu\nu}R/2=\kappa_{\rm E}T^{\rm tot}_{\mu\nu}$. Include vector stress when vector backgrounds are populated. In the following backgrounds take the gauge field strengths to be zero and the total source to be homogeneous when specified. These backgrounds use torsion-free spin geometry. We also examine independent connection variation separately. A quantum graviton, a quantum of weak metric waves, is not assumed in these equations.
+
+For one canonically normalized vector component let $f_{\mu\nu}$ denote its antisymmetric field strength and $f^2=f_{\rho\sigma}f^{\rho\sigma}$. In the density $-f^2/4$, each of the two inverse metrics gives one copy of $f_{\mu\lambda} f_\nu{}^\lambda$ on variation. The volume derivative adds the metric term. Thus
+
+$$T^{\rm vec}_{\mu\nu}=-f_{\mu\lambda} f_\nu{}^\lambda+g_{\mu\nu} f^2/4.$$
+
+ Sum over the independent gauge components using the field strengths of the dark potentials, with their canonical couplings removed from the overall kinetic normalization. **[A4]**
+
+### From a spin curvature to a matter source
+
+Definition. Write $F_{\mu\nu}$ for the vector curvature, the commutator of coordinate covariant derivatives on a vector. Lord's covector convention is $R^{\rm L}_{\mu\nu\rho}{}^\sigma=-(F_{\mu\nu})^\sigma{}_\rho$. Lower its last index with $g$. On spinors the sum over all ordered frame pairs gives $R^{\rm L}_{\mu\nu AB}J^{AB}/4$ in the torsion-free connection.
+
+To see the coefficient, apply two spin derivatives in opposite orders. With $\partial-K$ the result is $\partial_\nu K_\mu-\partial_\mu K_\nu+[K_\mu,K_\nu]$. Substitution of $K=-\Omega$ gives the ordinary plus-connection curvature. The frame change conjugates $F$ by the coframe and its inverse. The commutator identity for $J^{AB}$ then lifts that conjugate to spin space with the same factor $1/4$ as the connection. A prefactor $1/2$ with that summation would double the curvature. **[L47, L48, Y2, W14]**
+
+Assumption. For Lord's equations (5.20)--(5.25) set $2R^{\rm L}/q$ equal to a trace-free tensor plus $q$ times the tensor below. The parameter $q$ is a nonzero real constant, $j_{\mu\nu}$ a symmetric source and $j=g^{\mu\nu}j_{\mu\nu}$. This is a dynamical identification. The representation change alone specifies transport.
+
+In slot order $\mu,\nu,\rho,\sigma$ the tensor is
+
+$$\begin{aligned}&g_{\mu\rho}j_{\nu\sigma}-g_{\nu\rho}j_{\mu\sigma}\\ &+g_{\nu\sigma}j_{\mu\rho}-g_{\mu\sigma}j_{\nu\rho}.\end{aligned}$$
+
+ Contract slots one and four. The coefficients of $j_{\nu\rho}$ sum to $1+1-4=-2$ and the other term gives $-g_{\nu\rho}j$. The same contraction on Lord's curvature gives minus our Ricci tensor. Thus $R_{\nu\rho}=q^2(j_{\nu\rho}+g_{\nu\rho}j/2)$ and $R=3q^2 j$. Subtraction of half the metric trace yields $G_{\nu\rho}=q^2(j_{\nu\rho}-g_{\nu\rho}j)$. Equating this to $\kappa_{\rm E}T_{\nu\rho}$ fixes the source normalization. **[L5S]**
 
 ### An expanding universe
 
@@ -206,7 +249,7 @@ For flat Friedmann--Lemaitre--Robertson--Walker geometry take $e=\mathrm{diag}(1
 
 $$i\gamma^0(\partial_t+3H_{\rm c}/2)+i\gamma^j\partial_j/a.$$
 
- The substitution $\Psi=a^{-3/2}\psi$ cancels the extra time term. **[G1, G4, X4, W7, W21]**
+ The substitution $\Psi=a^{-3/2}\psi$ cancels the extra time term. **[G1, G4, X4, W7, W21, C9, R9]**
 
 Contracting the curvature gives $R=-6(\dot H_{\rm c}+2H_{\rm c}^2)$ and $G_{00}=3H_{\rm c}^2$. With pressure $p$ and density $\rho$, the spatial equation is $2\dot H_{\rm c}+3H_{\rm c}^2=-\kappa_{\rm E}p$. The time equation is $3H_{\rm c}^2=\kappa_{\rm E}\rho$. A homogeneous real canonical amplitude $f$ has $\rho=\dot f^2/2+V$ and $p=\dot f^2/2-V$. Multiplying $\ddot f+3H_{\rm c}\dot f+V'(f)=0$ by $\dot f$ gives $\dot\rho+3H_{\rm c}(\rho+p)=0$. **[G1, G4, X4]**
 
@@ -218,7 +261,7 @@ Two sources normalized to the same expansion rate $2/(3t_0)$ at $t_0$. No cosmol
 
 ### A static check and a gravitational bound
 
-For $ds^2=N(x)^2dt^2-dx^2-dy^2-dz^2$, take $N>0$. The lapse $N$ converts coordinate time into clock time for a stationary observer. The entries $\Gamma^t{}_{tx}=N'/N$ and $\Gamma^x{}_{tt}=NN'$ give $\Omega_t=N'\gamma^0\gamma^1/2$. Thus the free operator is $i\gamma^0\partial_t/N+i\gamma^1(\partial_x+N'/2N)+i\gamma^2\partial_y+i\gamma^3\partial_z$. A wave $e^{-iE_{\rm coord}t}$ has local frequency $E_{\rm coord}/N$. **[G2, X4, W7, W21]**
+For $ds^2=N(x)^2dt^2-dx^2-dy^2-dz^2$, take $N>0$. The lapse $N$ converts coordinate time into clock time for a stationary observer. The entries $\Gamma^t{}_{tx}=N'/N$ and $\Gamma^x{}_{tt}=NN'$ give $\Omega_t=N'\gamma^0\gamma^1/2$. Thus the free operator is $i\gamma^0\partial_t/N+i\gamma^1(\partial_x+N'/2N)+i\gamma^2\partial_y+i\gamma^3\partial_z$. A wave $e^{-iE_{\rm coord}t}$ has local frequency $E_{\rm coord}/N$. **[G2, X4, W7, W21, C9, R9]**
 
 The scalar curvature is $2N''/N$ and the covariant Einstein matrix is $\mathrm{diag}(0,0,N''/N,N''/N)$. With $N=1+x/L$, $L>0$, the curvature vanishes and the spin connection persists. With $N=1+x^2/L^2$ the source requires transverse stresses $2/[\kappa_{\rm E}L^2N]$. This is a required source, without a claim that a particular condensate realizes it. **[G2, X4, W21]**
 
@@ -233,6 +276,42 @@ Take the normalized relative wave function $e^{-r/b}/\sqrt{\pi b^3}$ of trial si
 ![binding](../figures/binding.png)
 
 Relative energy at fixed mass under the assumed Newtonian interaction. The reference energy is the magnitude at the minimum. **[G5, F]**
+
+## Varying the spin connection independently
+
+Assumption. Compare two actions. In the first the connection is torsion-free throughout. In the second vary an independent metric-compatible connection in the same $-R/(2\kappa_{\rm E})$ action and symmetrized Dirac density. Keep the internal fields fixed in this variation. Use compactly supported variations and no curvature-squared terms. Treat the spin currents as classical sources for this elimination. This step concerns an auxiliary field, one fixed by an algebraic equation.
+
+Definition. Contorsion is the difference from the torsion-free connection. Write $Z_{ABC}=-Z_{ACB}$ for the shift in the lower frame connection along direction $A$, and $(Q_A)^B{}_C=\eta^{BD}Z_{ADC}$. The derivative-first torsion is $(Q_B)^A{}_C-(Q_C)^A{}_B$ with upper index $A$. Use the numerical permutation sign $\epsilon_{0123}=1$ with zero on repeated indices. Define
+
+$$\begin{aligned}s^D&=\tfrac16\sum_{A,B,C}\epsilon_{DABC}Z_{ABC},\\ j_5^A&=\bar\Psi\gamma^A\gamma^{\rm ch}_{\rm LL}\Psi .\end{aligned}$$
+
+ The axial current $j_5$ sums over dark labels. The permutation sign in these explicit component sums is an array of numbers in an oriented orthonormal frame.
+
+Expand the commutator of the torsion-free derivative plus $Q$. The linear part is $\nabla_A Q_B-\nabla_B Q_A$, where $\nabla$ now uses the torsion-free connection. On contraction the two traces agree by metric skewness. The scalar shift is
+
+$$\begin{aligned}\delta R={}&2\nabla_A(\eta^{BD}(Q_B)^A{}_D)\\&+\eta^{BD}[Q_A,Q_D]^A{}_B .\end{aligned}$$
+
+ The divergence integrates to a boundary term. The quadratic form in the $4\times6$ free components has rank 24. One can obtain its matrix by inserting the 24 unit arrays with $B<C$, completing each by skew symmetry, and taking the mixed second derivatives. **[T1, U1, U5]**
+
+The spin connection enters the symmetrized density through the anticommutator. The Clifford relation cancels every repeated index. For three different indices, reordering the gammas into the chirality product retains the permutation sign. In particular $i\gamma^1\gamma^2\gamma^3=\gamma^0\gamma^{\rm ch}_{\rm LL}$. Consequently
+
+$$\tfrac i8 Z_{ABC}\bar\Psi\{\gamma^A,J^{BC}\}\Psi=\tfrac32 s^A j_{5A}.$$
+
+ **[T2, U2]**
+
+Try $Z_{ABC}=(\kappa_{\rm E}/4)\sum_D\epsilon_{DABC}j_5^D$. Each choice of $D$ gives six equal terms in its dual, so $s^A=\kappa_{\rm E}j_5^A/4$. Substituting in the derivatives with respect to every independent $Z_{ABC}$ gives zero, including the components outside the totally antisymmetric part. Full rank ensures uniqueness. On this part the quadratic curvature is $6s^As_A$. Completing the square in $-3s^As_A/\kappa_{\rm E}+3s^A j_{5A}/2$ gives
+
+$$\delta\mathcal L_{\rm eff}=\frac{3\kappa_{\rm E}}{16}j_5^A j_{5A}.$$
+
+ **[T1, T2, U1, U3, C8, R8]**
+
+![torsion](../figures/torsion.png)
+
+Temporal slice of the auxiliary density with spatial components set to zero and $j_5^0$ held fixed and nonzero. The vertical axis measures an action density. Stationarity is the condition used in the elimination. **[T2, U3, A6]**
+
+For a massive positive-energy rest column $(\chi,\chi)^T/\sqrt2$ the temporal axial matrix projects to zero and the spatial matrices project to $\sigma_i$. In the Hamiltonian the minus from the spatial metric cancels the minus from the interaction density. Normal ordering removes the one-body contraction. The two orders of the remaining pair give $2(3\kappa_{\rm E}/16)\sum_i\sigma_i\otimes\sigma_i$ multiplying the contact distribution $\delta^3(\mathbf r)$. Here $\mathbf r$ is relative position. The spin sum equals $1_4-4|s_0\rangle\langle s_0|$, with $|s_0\rangle=(0,1,-1,0)^T/\sqrt2$. Its eigenvalues are $-3$ and $+1$, giving singlet coefficient $-9\kappa_{\rm E}/8$ and triplet coefficient $3\kappa_{\rm E}/8$. Only exchange-allowed states with spatial overlap sample a regulated contact. Setting $Z=0$ before variation gives zero additional density in the first action. **[T3, T4, U3, U4]**
+
+NOT COMPUTED. A many-body gap generated by this contact. It would require a specified regulator, density and quantum state. This comparison keeps the metric classical and separates the contact from ordinary Newtonian attraction.
 
 ## One pairing problem, three descriptions
 
@@ -334,19 +413,91 @@ Take $G>2\xi$ and $0<1-(2\xi+\dot\phi)/G<2$. In the interior, varying $n$ gives 
 
 At the test point the stationary energy per orbital is $-9E_0/16$, $n_*=3/4$, $x_*=\sqrt{15}E_0/2$ and the positive quasiparticle energy is $2E_0$. The auxiliary particle-hole eigenvalues follow directly from the specified quadratic Hamiltonian. They do not give the exact finite-system excitation gap. The Gaussian identity, the free Legendre transform and the pure-state density relation are independent steps. The common pair energy approximation accounts for agreement of the three stationarity equations. **[M4, P4, R5, M5, X3]**
 
-NOT COMPUTED. The exact ground state of interacting quantum gravity, a continuum dark-sector gap, finite-density charge neutrality, the full frequency-dependent two-particle kernel and the spatial phase stiffness. A nonzero gauge-fixed pair expectation does not by itself establish a physical superfluid.
+NOT COMPUTED. The exact ground state of interacting quantum gravity, a continuum dark-sector gap, finite-density charge neutrality, the full frequency-dependent two-particle kernel and the spatial phase stiffness of the gauged medium. A nonzero gauge-fixed pair expectation does not by itself establish a physical superfluid.
+
+## What changes when the scalar supplies a pair source?
+
+At nonzero alignment, use the projected pair $2\mathcal B/\mathcal V$ and absorb the constant phase into the fermion basis. The volume integral of the linear term becomes $-j_{\rm p}(\mathcal B^\dagger+\mathcal B)$, with $j_{\rm p}=|y_{\rm d}c_0|$. A source creates or removes two particles. The grand Hamiltonian mixes neighboring pair counts and preserves fermion parity. The block with four particles by itself is no longer a closed spectral problem. **[D1, P5, A2]**
+
+Assumption. Freeze the aligned background and set $j_{\rm p}=E_0/2$. Retain $N=4$, $\xi=E_0/2$, $G=4E_0$. These choices define a test of the projected Hamiltonian. They do not fit the parameters or the density of a microscopic medium.
+
+### Solving for the two lowest states
+
+An active orbital can be empty or paired. Regard these two possibilities as a two-state angular momentum with pair creation raising the state. With $b$ blocked orbitals set $l=4-b$. A collective angular momentum $l/2-r$ has $k=r,\ldots,l-r$ pairs, with $r=0,\ldots,\lfloor l/2\rfloor$. At count $r$ there are $\binom lr$ configurations. Every larger angular momentum has already contributed once at count $r-1$. Subtracting those copies gives multiplicity
+
+$$2^b\binom4b\left[\binom lr-\binom l{r-1}\right],$$
+
+ where the binomial for index $-1$ is zero. The prefactor chooses the blocked sites and their spins. **[V1, R6, C6, A1]**
+
+In a normalized angular momentum basis the squared raising coefficient at $k$ is $(l-r-k)(k+1-r)$. It follows by counting the available raises in the symmetric block, or by starting from zero at the top and using the commutator of a pair with its adjoint, $1-n_\uparrow-n_\downarrow$ on an orbital of spin occupations $n_s$. Thus in units of $E_0$ the diagonal and adjacent entries are
+
+$$\begin{aligned}d_k&=k+b/2-(k-r)(l-r-k+1),\\ t_k&=-(j_{\rm p}/E_0)\sqrt{(l-r-k)(k+1-r)}.\end{aligned}$$
+
+ All other entries are fixed by symmetry or zero. This includes all 256 occupation states. **[V1, R6, C6, A1]**
+
+In the $b=r=0$ block the diagonal entries are $(0,-3,-4,-3,0)$. The two outer links have coefficient $-1$ and both inner links have coefficient $-\sqrt{3/2}$. Reflection in the central entry separates even and odd columns. The first row gives second component $-z$ for eigenvalue $z$ and first component one. The middle row fixes the central entry. Up to division by their Euclidean lengths the lowest columns are
+
+$$\begin{aligned}v_0&=(1,-z_0,\sqrt6 z_0/(4+z_0),-z_0,1)^T,\\ v_1&=(1,-z_1,0,z_1,-1)^T,\\ z_0&=-(5+\sqrt{33})/2,\quad z_1=-(3+\sqrt{13})/2.\end{aligned}$$
+
+ Substitution checks each row. Both columns have even fermion parity. Their reflection signs refer to pair counts. **[A1, S6, V1]**
+
+One way to check the ordering is to form the leading determinants of $z1-\mathcal K/E_0$. Start with $1,z-d_r$ and thereafter multiply the preceding determinant by $z-d_k$ and subtract $t_{k-1}^2$ times the one before it. Counting real roots below $-3$ gives two in this block and zero in every other block. The first gap is $(z_1-z_0)E_0=2.069505685537E_0$. Independent calculations using the entire occupation matrix and the smaller angular momentum matrices agree at both tested source strengths. **[A1, C6, R6, V1, N1]**
+
+### The same source in all three functionals
+
+Let $x$ now be the total aligned pair field, including $j_{\rm p}$. The HS quadratic cost uses only $x-j_{\rm p}$. In the CJT inverse kernel add $j_{\rm p}\sigma_1$ to the free part. In the density energy include the explicit expectation $-2j_{\rm p}\kappa$. For the shared real, stationary pair ansatz this gives
+
+$$\begin{aligned}V_{\rm HS}&=(x-j_{\rm p})^2/G+\xi-E_x,\\ V_{\rm CJT}&=\xi-E_x+2(x-j_{\rm p})\kappa-G\kappa^2,\\ V_{\rm KS}&=\xi n-G\kappa^2-2j_{\rm p}\kappa .\end{aligned}$$
+
+ The middle expression evaluates the propagator functional on its one-block family. The one-body derivative term remains unchanged because the source contains no derivative. **[A2, V2, C7, R7]**
+
+On the chosen propagator family $\kappa(x)=x/(2E_x)$, so $\kappa'(x)=\xi^2/(2E_x^3)>0$. Differentiating along this family gives
+
+$$\begin{aligned}V'_{\rm CJT}&=2\kappa'(x)[x-j_{\rm p}-G\kappa(x)],\\ V'_{\rm HS}&=(2/G)[x-j_{\rm p}-G\kappa(x)].\end{aligned}$$
+
+ In the first line the explicit derivative of $-E_x$ cancels $2\kappa$. The common equations are $x=j_{\rm p}+G\kappa$ and $\kappa=x/(2E_x)$. With $n=1-\xi/E_x$ these also minimize the density expression under $\kappa=\sqrt{n(2-n)}/2$. Its curvature is $G/2+j_{\rm p}/[n(2-n)]^{3/2}>0$ in the interior. For the positive source the endpoint slopes have opposite signs. The solution gives $n=0.8008145854$, $x/E_0=2.4599236420$, $E_x/E_0=2.5102239590$ and common energy per orbital $-1.0498987884E_0$. The exact finite gap compares two eigenstates. The pole is the energy of a quasiparticle in the shared approximation. **[A7, A2, C7, R7, V2]**
+
+![source](../figures/source.png)
+
+Varying the imposed source at fixed attraction. The solid line uses the two lowest energies among all 256 states. The dashed line uses the stationary particle-hole matrix. **[A1, A2, A6, C6, R6, V1]**
+
+## A spin-zero phase with spatial dynamics
+
+Assumption. Use the eight real spinor-charge directions as four complex coordinates, arranged as two spin components for each of two dark labels. Promote them to a fermion representation with the extra chirality already specified. In the positive-rest sector retain a spin pair on each dark label, with two spatial copies per label if four orbitals per cell are wanted. Each pair is the antisymmetric spin state. Choose a global particle-number symmetry, turn off the dark gauge couplings and pair source, and lock the two pair phases by summing both pairs in the attraction. This is a separate model of coherent pairs. The tangent directions themselves are commuting coordinates.
+
+Assumption. Take a simple cubic array with spacing $a_{\rm lat}$, $N$ orbitals per cell, and periodic boundaries. At each site $\mathbf r$ use the reduced Hamiltonian with coupling $G_0$. For each unordered bond $\langle\mathbf r,\mathbf s\rangle$ add $-(J_{\rm p}/N)(\mathcal B_{\mathbf r}^\dagger\mathcal B_{\mathbf s}+\mathrm{h.c.})$. Choose $G_0=5E_0/2$, $J_{\rm p}=E_0/4$ and $\xi=E_0/2$. Use the common product-state approximation, dropping the same-orbital correction of relative order $1/N$. For the interpretation of the broken global symmetry take a phase-selected infinite array.
+
+Write $\zeta_{\mathbf r}=f_{\rm p}(n_{\mathbf r})e^{i\phi_{\mathbf r}}$ for the pair expectation per orbital, with $f_{\rm p}(n)=\sqrt{n(2-n)}/2$. On different cells expectations factor. A bond contributes $-2J_{\rm p}\mathrm{Re}(\zeta_{\mathbf r}^*\zeta_{\mathbf s})$ per orbital. Add and subtract its two squared magnitudes. Each cell has six neighbors. The energy divided by $N$ becomes
+
+$$\begin{aligned}&\sum_{\mathbf r}[\xi n_{\mathbf r}-G_*|\zeta_{\mathbf r}|^2]\\ &\quad+J_{\rm p}\sum_{\langle\mathbf r,\mathbf s\rangle}|\zeta_{\mathbf r}-\zeta_{\mathbf s}|^2,\qquad G_*=G_0+6J_{\rm p}.\end{aligned}$$
+
+ Thus $G_*=4E_0$. A uniform phase and $n_*=3/4$ minimize every term. The pair correlation between distinct cells divided by $N^2$ is then $15/64$, independent of separation in this trial state. **[A5, S1, M4]**
+
+A phase twist $q_{\rm b}$ across a bond costs $2J_{\rm p} f_{\rm p}^2(1-\cos q_{\rm b})$. The second derivative at zero is the bond stiffness $\rho_{\rm b}=2J_{\rm p} f_{\rm p}^2=15E_0/128$ per orbital. Its positive value and the constant pair correlation are variational diagnostics of spin-zero superfluidity in this global model. A twist produces an energy derivative $2J_{\rm p} f_{\rm p}^2\sin q_{\rm b}$. Local gauge screening is excluded by construction. **[A5, S2, C11, R12]**
+
+For a Fourier wave with wave vector $\mathbf k$ the squared bond difference sums to the eigenvalue $\ell=4\sum_{i=1}^3\sin^2(k_i a_{\rm lat}/2)$. Write $\delta n=n-n_*$. The quadratic energy per normalized real mode is $(K_n\delta n^2+\rho_{\rm b}\ell\phi^2)/2$. The local second derivative contributes $G_*/2$ and $[f'_{\rm p}(n_*)]^2=1/60$, so $K_n=G_*/2+2J_{\rm p}\ell/60$. Vary the kinetic term $-\delta n\dot\phi/2$ minus this energy. The equations $\dot\phi=-2K_n\delta n$ and $\dot{\delta n}=2\rho_{\rm b}\ell\phi$ give $\omega^2=4K_n\rho_{\rm b}\ell$. **[A5, S2, S3, M4, X3]**
+
+The uniform phase has zero frequency. The smallest nonuniform wave on a cube of $M>2$ cells per side has $\ell=4\sin^2(\pi/M)$, since its phase winds once along one edge. For $M=4$ this yields $\omega=11E_0/8$. As $M$ grows the branch approaches zero with slope $a_{\rm lat}E_0\sqrt{15}/4$. This collective gap and the finite pair spectrum describe different degrees of freedom. **[A5, S3, S4, R12]**
+
+![phase](../figures/phase.png)
+
+Phase oscillation along one lattice axis. The dashed tangent is the long-wavelength limit. Frequencies use $\hbar=1$. **[A5, A6, S4]**
+
+NOT COMPUTED. Dissipation or transport in a driven system, a spatial superfluid response in the gauged, aligned theory, or a many-body stiffness inferred directly from the geometry of the loop. The added hopping energy is an explicit model input.
 
 ## What the construction establishes
 
 The transport problem and the potential problem admit different answers. The derivative is fixed up to independent commuting connections once the tetrad, spin basis and torsion prescription are fixed. The coefficient of a dimension-six local interaction remains a separate matter parameter. The gauge-sector repair changes the field content. In particular it supplies neither a proof that the original quartic is renormalizable nor a quantization of Einstein gravity. **[L31, M1, X1, G3]**
 
-The scalar alignment gives a concrete tree-level dark charge assignment. In the separate finite model the gap depends on the particle-number sector. Neither calculation extracts a scalar mass scale from the metric. Extending the heavy-scalar projection to the aligned state requires retaining its pair source and analyzing spatial and gauge fluctuations. These steps remain open. **[M3, X2, M4, M5, D1]**
+The scalar alignment gives a tree-level assignment of dark charges. Its retained source mixes different pair counts and changes the exact finite gap. Spatial pair transfer in the global model gives a phase stiffness, a quantity the single-cell spectrum alone leaves undetermined. Neither exercise determines the microscopic scales from the metric. **[M3, X2, M4, M5, D1, A1, V2, A5, S4]**
+
+NOT COMPUTED. The interacting spectrum with both spatial fluctuations and dynamical dark gauge fields, the observed matter density, and a quantized metric.
 
 ## Data availability
 
 The computational sources, figures and calculation records are available at https://github.com/once-ere/gpt-try.
 
-See Supplemental Material at [URL will be inserted by publisher] for the equation-by-equation analysis of Lord's construction, the loop and gauge calculations, the pair spectrum, and the geometric source checks.
+See Supplemental Material at [URL will be inserted by publisher] for the equation-by-equation analysis of Lord's construction, the loop and gauge calculations, the two pair spectra, the geometric source checks and the computational reproduction report.
 
 ## Appendices
 
@@ -372,6 +523,10 @@ Definition. The Hubbard--Stratonovich method introduces a Gaussian field to rewr
 
 Definition. A graviton is a hypothetical quantum of a small spin-two metric wave. Dark matter denotes the gravitating component inferred from its clustering and dynamical effects. Dark energy denotes the component used to describe accelerated cosmic expansion. Vacuum energy is the energy density assigned to a lowest state. The cosmological constant parametrizes a term proportional to the metric in the gravitational equation. An equation of state relates pressure and energy density.
 
+Definition. A Hessian is the matrix of second derivatives of a scalar function. A mode is a pattern that oscillates with a definite frequency in a linearized equation. The term radial describes motion that changes a field magnitude. A pole in this calculation is a frequency at which a one-particle propagator is singular. A blocked orbital contains one fermion and cannot accept or lose a pair.
+
+Definition. Contorsion is the difference between an independent metric-compatible connection and the torsion-free one. An axial current is a spin-sensitive four-vector with an extra sign under space inversion. A contact term multiplies fields at the same point. A regulator supplies a short-distance prescription. A stiffness measures the quadratic energy cost of twisting a phase across space.
+
 ## Symbols
 
 Definition. $X,x^\mu,\eta,g_{\mu\nu}$ denote a matrix event, its real coordinates, the flat metric and the curved metric. $A,B,C$ as frame indices and $\mu,\nu,\rho,\sigma$ as coordinate indices run from 0 to 3. $1_d$ is an identity, $T$ as a superscript is transpose, $*$ denotes complex conjugation or a stationary point by position, and $\dagger$ denotes conjugate transpose. $\mathrm{tr}$ is a matrix trace. The dot and prime are derivatives with respect to time and the indicated argument.
@@ -387,6 +542,12 @@ Definition. $\mathsf{Sing},P_{ab},G_{\rm c}$ are the spin pairing form, pair ten
 Definition. In the reduced model $N,N_f,\mathcal B,c_{js},\mathcal K$ denote orbital count, particle number, collective pair annihilation, one-mode annihilation and grand Hamiltonian. $b,k$ count blocked orbitals and pairs. $\xi,G,E_0$ are one-particle energy, attraction and energy unit. $\mathcal E,d$ are exact energies and multiplicities. $\Delta,x,\kappa,n,u,\phi,\Phi$ denote pair field, its magnitude, anomalous density, occupation, mixing angle, phase and trial state in ket notation. $h,E_x$ are the auxiliary matrix and positive eigenvalue. $K_0,J,\mathcal S,k_{ij},\mathrm{Tr}$ denote the free inverse kernel, two-point source, propagator, integrated off-diagonal entries and frequency trace. $\tau,\epsilon,\omega$ are imaginary time, slice width and frequency. In the scalar reduction $d,c_0,R_{\rm s},\mathcal V$ denote the retained component, alignment, rest projection and volume. In the ensemble $\nu,j$ denote mean count and segment index.
 
 Definition. In the background examples $a,H_{\rm c},\rho,p,f$ are scale factor, expansion rate, density, pressure and homogeneous real amplitude. $N(x),L,E_{\rm coord}$ denote lapse, length scale and coordinate energy. In the two-body example $m,r,b,b_*,E_*$ denote mass, separation, trial size, minimizing size and minimum energy. Bracketed codes identify algebra tests. L follows Lord's Section 4 numbering. M, O, X and Y cover matter, loops and additional algebra. G marks geometry, F figures and W, C, P and R independent implementations.
+
+Definition. In the curvature source $F_{\mu\nu}$ acts on spacetime vectors, $R^{\rm L}$ uses Lord's covector sign, $q$ normalizes the curvature, and $j_{\mu\nu},j$ denote the auxiliary symmetric source and its trace. Lowercase $f_{\mu\nu}$ is a canonical gauge field strength. $\mathfrak D$ and $\Box_{\mathcal D}$ are the Dirac operator and the covariant wave operator. In the independent-connection variation $Z_{ABC},Q_A,s^A,\epsilon_{DABC},j_5^A$ are contorsion components, the associated matrices, the axial dual, numerical permutation sign and axial current. The spin singlet is $|s_0\rangle$ and $\delta^3$ is the spatial contact distribution.
+
+Definition. The variables $a_1,\ldots,a_{10}$ label real scalar perturbations in doublet, upper tensor, off-diagonal and lower tensor order. In the projected source problem $j_{\rm p},l,r,d_k,t_k$ are the nonnegative source strength, active count, spin reduction index and diagonal and adjacent entries. $z_0,z_1$ are the lowest two energies in units of $E_0$ and $v_0,v_1$ their unnormalized columns. The letter $h$ in computational output is $j_{\rm p}/E_0$.
+
+Definition. In the spatial model $\mathbf r,\mathbf s,a_{\rm lat},M$ are cell labels, spacing and side count. $G_0,J_{\rm p},G_*$ are the local attraction, bond transfer strength and effective uniform attraction. The pair expectation $\zeta$ has magnitude $f_{\rm p}$ and phase $\phi$. A bond twist $q_{\rm b}$ has stiffness $\rho_{\rm b}$. $\mathbf k,\ell,K_n,\delta n,\omega$ are wave vector, lattice difference eigenvalue, density curvature, occupation variation and mode frequency. Codes A and S cover source and spatial checks, T and U cover torsion, V covers the compiled Wolfram calculation, N covers numerical agreement and D covers the scalar and finite projections.
 
 ## References
 

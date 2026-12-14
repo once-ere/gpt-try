@@ -12,6 +12,23 @@ commits=dict(M='033ae72',C='c2559f9',R='c2559f9',P='c2559f9',L='172a350',
 ranges=dict(M=5,G=5,L=51,O=3,X=4,W=22,Y=3,D=3)
 ids={a+str(i) for a,n in ranges.items() for i in range(1,n+1)}
 ids.update(('L7a','L5S','F','C2','C5','P2','P4','P5','R5'))
+# The first verifying commit is keyed by check, including extensions to
+# existing language namespaces. Rebuilds need not rewrite historical IDs.
+added={}
+for rev,spans in {
+    "42bcfdc":[("T",1,4),("U",1,5)],
+    "19ac8c2":[("C",6,8),("R",6,8)],
+    "dc6d70e":[("V",1,4)],
+    "47072da":[("C",9,11)],
+    "05082ef":[("R",9,10)],
+    "8c646c6":[("S",1,6),("N",1,1)],
+    "8c3a9c9":[("R",11,12)],
+    "22ac568":[("A",1,6)],
+    "4632164":[("A",7,7)]
+}.items():
+    for prefix,lo,hi in spans:
+        for no in range(lo,hi+1):added[prefix+str(no)]=rev
+ids.update(added)
 # Non-physics entries carry an explicit editorial or convention assumption.
 def parse(name,title,src):
     rows=[]
@@ -27,7 +44,7 @@ def parse(name,title,src):
                 mode,key=key[1:].split(':')
             checks=key.split(',')
             if set(checks)-ids:raise ValueError(line)
-            entry={'status':'computed','checks':{v:('1339293' if v=='P5' else commits[v[0]]) for v in checks},'role':mode,'text':body}
+            entry={'status':'computed','checks':{v:(added[v] if v in added else '1339293' if v=='P5' else commits[v[0]]) for v in checks},'role':mode,'text':body}
         rows.append(entry)
     return {'title':title,'records':rows}
 def register():
@@ -57,6 +74,7 @@ def render(name,book):
                     r'{\color{ink}\small\bfseries PROJECT QuantumGravity\par}\vspace{3pt}',
                     r'{\raggedright\LARGE\bfseries '+escaped(title)+r'\par}\vspace{5pt}\hrule\vspace{4pt}'])
     else:
+        tex.extend([r'\makeatletter',r'\newenvironment{fixedfigure}{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\def\@captype{figure}}{\end{minipage}\par\addvspace{6pt}}',r'\makeatother'])
         tex.extend([r'\title{Toward Quantum Gravity}',r'\author{Patrick Lee Nash, Ph.D.}',r'\affiliation{PROJECT QuantumGravity}'])
     md=['# '+title,'Patrick Lee Nash, Ph.D.\n\nPROJECT QuantumGravity' if main else 'PROJECT QuantumGravity']
     if main or (len(book['records'])>20 and not name.endswith('-provenance')):
@@ -81,7 +99,9 @@ def render(name,book):
             md.append(''+chr(96)*3+'powershell\n'+b.replace('~','\n')+'\n'+chr(96)*3)
         elif role.startswith('fig-'):
             fig=role[4:]
-            tex.append(r'\begin{figure}[!htbp]\centering\includegraphics[width='+('0.91' if main else '0.58')+r'\linewidth]{../figures/'+fig+r'.pdf}\caption{'+escaped(b)+tag+r'}\end{figure}')
+            env='fixedfigure' if main else 'figure'
+            placement='' if main else '[!htbp]'
+            tex.append(r'\begin{'+env+'}'+placement+r'\centering\includegraphics[width='+('0.88' if main else '0.58')+r'\linewidth]{../figures/'+fig+r'.pdf}\caption{'+escaped(b)+tag+r'}\end{'+env+'}')
             md.append('!['+fig+'](../figures/'+fig+'.png)\n\n'+b+mtag)
         else:
             label={'def':'Definition. ','assume':'Assumption. ','note':'NOT COMPUTED. '}.get(role,'')
@@ -118,7 +138,18 @@ def compile_book(data,name):
             sys.exit(1)
     log=(out/(name+'.log')).read_text(errors='replace')
     for issue in re.findall(r'Overfull[^\n]+|LaTeX Warning:[^\n]+',log):print(name,issue)
-    shutil.copyfile(out/(name+'.pdf'),P/(name+'.pdf'))
+    # A viewer may hold a read lock. Only reuse the viewed copy after
+    # verifying identical content, including fonts, page streams and layout.
+    dest=P/(name+'.pdf')
+    fresh=out/(name+'.pdf')
+    def normalized(path):
+        data=path.read_bytes()
+        data=re.sub(rb'/(CreationDate|ModDate) \(D:\d{14}[^)]*\)',rb'/\1',data)
+        return re.sub(rb'/ID\s*\[\s*<[0-9A-Fa-f]+>\s*<[0-9A-Fa-f]+>\s*\]',b'/ID',data)
+    if dest.exists() and normalized(dest)==normalized(fresh):
+        print("No content change",name,flush=True)
+    else:
+        shutil.copyfile(fresh,dest)
     print('compiled',name,flush=True)
 if __name__=='__main__':
     ledger=Path('claims.json')
