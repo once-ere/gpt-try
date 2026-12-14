@@ -1,0 +1,5 @@
+M1 boost density 1/4, scalar invariant, complex commutant {(a5, 0, 0, 0, 0, a5, 0, 0, 0, 0, a15, 0, 0, 0, 0, a15)} dimensions 3/2 1 -2
+M2 local singlet antisymmetric projection zero, triplet rank 3, all generator tests passed
+M3 neutral alignment, residual sign and gauge mass matrix Matrix([[g**2*(v**2 + 2*w**2)/4, 0, 0, 0], [0, g**2*(v**2 + 2*w**2)/4, 0, 0], [0, 0, g**2*(v**2/4 + w**2), b*g*(-v**2 - 4*w**2)/2], [0, 0, b*g*(-v**2 - 4*w**2)/2, b**2*(v**2 + 4*w**2)]])
+M4 determinant, square completion, 2PI variation and integral, density and Berry phase; n=3/4 gap parameter=sqrt(15)/2 energy/site=-9/16 pole=2
+M5 exact finite spectrum (energy, multiplicity) [(-4, 1), (-3, 2), (-3/2, 16), (0, 29), (1/2, 16), (1, 54), (3/2, 96), (2, 42)]
